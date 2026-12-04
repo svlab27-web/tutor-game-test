@@ -495,7 +495,7 @@ SCREENS.author = () => {
   <h3 class="sec">Настройки урока</h3>
   <button class="tog" id="tg-gentle"><span>Бережный режим<small>Если участник напишет о тяжёлом состоянии, ${tutor()} ответит спокойно, без игры, а вам придёт пометка. Нужен психологам и всем, у кого личные темы.</small></span><span class="sw ${C.gentle ? 'on' : ''}"></span></button>
   <button class="tog" id="tg-luk"><span>Тест «Лук» в уроке<small>3 вопроса по видео и тетради, где у вас есть прямой ответ.</small></span><span class="sw ${C.luk ? 'on' : ''}"></span></button>
-  <div class="field"><label for="f-tutor">Имя персонажа</label><input id="f-tutor" class="in" maxlength="30" value="${esc(C.tutor)}"></div>
+  <div class="field"><label for="f-tutor">Имя персонажа</label><input id="f-tutor" class="in" maxlength="30" value="${esc(C.tutor)}"><div class="muted" style="font-size:12px;margin-top:6px">Меняется только имя. Образ и речь персонажа остаются прежними.</div></div>
   <div class="field"><label for="f-medal">Название медали урока</label><input id="f-medal" class="in" maxlength="30" value="${esc(C.medal)}"></div>
 
   <h3 class="sec">Для теста</h3>
