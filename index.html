@@ -56,25 +56,25 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 .role img{width:64px}
 .role b{font:700 16px var(--fh);display:block;margin-bottom:2px}
 /* карта курса */
-.course{position:relative;min-height:560px;background:radial-gradient(120% 80% at 50% 0%,#DDEFF1,var(--ivory))}
+.course{position:relative;height:488px;background:radial-gradient(120% 80% at 50% 0%,#DDEFF1,var(--ivory))}
 .isl{position:absolute;width:110px;text-align:center;font:600 12px var(--fb)}
 .isl .disc{width:72px;height:48px;margin:0 auto 4px;border-radius:50%;background:radial-gradient(60% 60% at 50% 35%,#9BD08F,#5E9E57);box-shadow:0 8px 0 #C9A879,0 12px 14px #0002;display:grid;place-items:center;font-size:20px}
 .isl.lock .disc{background:radial-gradient(60% 60% at 50% 35%,#E5E0D4,#C9C2B2);box-shadow:0 8px 0 #B7AE9B}
 .isl.soon .disc{background:radial-gradient(60% 60% at 50% 35%,#CFE6EA,#8DB9C2);box-shadow:0 8px 0 #B7AE9B}
 .isl.now .disc{outline:3px solid var(--amber);outline-offset:3px;animation:pulse 1.6s infinite;cursor:pointer}
 @keyframes pulse{50%{outline-offset:7px}}
-.card{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 18px #0002;z-index:4}
+.card{position:sticky;bottom:10px;margin:6px 10px 10px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 18px #0002;z-index:4}
 .card .tt{font-family:var(--fh);font-weight:700;font-size:15px;margin:2px 0 8px}
 /* проходка */
-.level{position:relative;height:560px;background:linear-gradient(180deg,#BFE2E7 0%,#E6F3F1 55%,var(--ivory) 100%);overflow:hidden}
+.level{position:relative;height:500px;background:linear-gradient(180deg,#BFE2E7 0%,#E6F3F1 55%,var(--ivory) 100%);overflow:hidden}
 .hill{position:absolute;border-radius:50%;background:#CFE3C9}.cloud{position:absolute;background:#fff;border-radius:40px;opacity:.9}
 .plat{position:absolute;width:74px;height:22px;border-radius:12px;background:linear-gradient(#8FC97F,#6BA65E);box-shadow:0 6px 0 #B08A5A}
 .plat .n{position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--fb);background:#fff;color:var(--teal);box-shadow:0 2px 0 #0002}
 .plat.done .n{background:var(--teal);color:#fff}
 .plat.lock{background:linear-gradient(#DCD5C6,#C9C2B2);box-shadow:0 6px 0 #A69C88}.plat.lock .n{background:#eee;color:#aaa}
 .plat .st{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-size:11px;white-space:nowrap;letter-spacing:1px}
-.plat .nm{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:700 10.5px var(--fb);color:var(--teal);white-space:nowrap}
-.plat.lock .nm{color:#9a9384}
+.plat .nm{position:absolute;left:50%;top:32px;transform:translateX(-50%);font:700 12px var(--fb);color:var(--teal);white-space:nowrap;background:#ffffffd9;border-radius:8px;padding:1px 6px}
+.plat.lock .nm{color:#5f5848}
 .hero{position:absolute;width:64px;transition:left .7s cubic-bezier(.3,.7,.4,1),top .7s cubic-bezier(.3,.7,.4,1);z-index:3}
 .hero.jump{animation:hop .7s ease-out}
 @keyframes hop{40%{transform:translateY(-40px) rotate(-6deg)}100%{transform:none}}
@@ -87,7 +87,7 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 /* лук */
 .range{position:relative;height:560px;height:max(560px,calc(100dvh - 104px));background:linear-gradient(180deg,#CDE8EC,#EAF4EE 60%,#D7E8C8 60%,#C7DDB6);overflow:hidden}
 .q{position:absolute;left:10px;right:10px;top:10px;background:#fff;border-radius:16px;padding:10px 12px;font:600 15px/1.35 var(--fb);box-shadow:0 3px 0 var(--line);z-index:3}
-.shots{position:absolute;right:14px;top:84px;z-index:3;display:flex;gap:4px}.shots i{width:22px;height:8px;border-radius:4px;background:#ffffffaa}.shots i.on{background:var(--amber)}
+.shots{position:absolute;right:14px;top:106px;z-index:3;display:flex;gap:4px}.shots i{width:22px;height:8px;border-radius:4px;background:#ffffffaa}.shots i.on{background:var(--amber)}
 .tgt{position:absolute;width:124px;text-align:center;cursor:pointer;animation:sway 4s ease-in-out infinite;border:0;background:none;padding:0}
 .tgt:nth-of-type(2){animation-delay:-1.3s}.tgt:nth-of-type(3){animation-delay:-2.6s}
 @keyframes sway{50%{transform:translateY(-8px)}}
@@ -119,8 +119,8 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 .crit{background:#fff;border-radius:14px;padding:9px 12px;margin-top:8px}
 .crit .l{font:600 14px var(--fb);display:flex;justify-content:space-between}
 .crit .sc{display:flex;gap:6px;margin-top:8px}
-.crit .sc button{flex:1;height:30px;border-radius:8px;background:var(--line);border:0;cursor:pointer;font:700 12px var(--fb);color:#fff}
-.crit .sc button.on{background:var(--amber);color:var(--ink)}
+.crit .sc button{flex:1;height:36px;border-radius:9px;background:#fff;border:2px solid var(--line);cursor:pointer;font:700 14px var(--fb);color:var(--ink)}
+.crit .sc button.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .sum{display:flex;align-items:center;justify-content:space-between;margin-top:10px;background:var(--teal);color:#fff;border-radius:14px;padding:10px 12px;font:700 14px var(--fb)}.sum b{font:800 20px var(--fh)}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:6px}
 .pod{width:31%;text-align:center;font:600 12px/1.25 var(--fb);overflow-wrap:anywhere}
@@ -130,18 +130,18 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 /* чат */
 .chat{padding:12px 12px 90px;display:flex;flex-direction:column;gap:10px}
 .msg{display:flex;gap:8px;align-items:flex-end}
-.msg img.av{width:34px;height:34px;border-radius:50%;background:#DDEFF1;flex:0 0 auto}
+.msg img.av{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--line);flex:0 0 auto}
 .msg img.pose{width:56px;flex:0 0 auto}
 .msg.me{justify-content:flex-end}
 .msg.me .bubble{background:var(--teal);color:#fff;box-shadow:none;border-bottom-right-radius:6px}
 .msg .bubble{border-bottom-left-radius:6px;max-width:78%}
 .compose{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
-.compose textarea{flex:1;resize:none;height:48px}
+.compose textarea{flex:1;resize:none;height:48px;max-height:132px;line-height:1.35}
 .send{width:48px;height:48px;border-radius:50%;border:0;background:var(--amber);font-size:20px;box-shadow:0 3px 0 #b47d1d;cursor:pointer;flex:0 0 auto}
 .typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--teal2);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
 /* медаль */
-.medal{position:relative;width:150px;height:150px;margin:20px auto 6px}
+.medal{position:relative;width:150px;height:150px;margin:40px auto 6px}
 .medal .rays{position:absolute;inset:-40px;border-radius:50%;background:repeating-conic-gradient(#F6CF7A66 0 8deg,transparent 8deg 16deg);animation:spin 14s linear infinite}
 .medal .coin{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7A8,var(--amber) 55%,#C98A22);box-shadow:inset 0 0 0 6px #F6CF7A,0 8px 0 #A5701A;display:grid;place-items:center;font-size:52px}
 .medal .ribbon{position:absolute;left:50%;top:-22px;width:60px;height:40px;margin-left:-30px;background:linear-gradient(90deg,var(--teal) 50%,var(--rust) 50%);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}
@@ -163,6 +163,12 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 .sw{width:44px;height:26px;border-radius:13px;background:var(--lock);position:relative;flex:0 0 auto;transition:background .2s}.sw::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
 .sw.on{background:var(--teal)}.sw.on::after{left:21px}
 .field{background:#fff;border-radius:14px;padding:10px 12px;margin-top:8px}.field label{font:600 12px var(--fb);color:var(--muted);display:block;margin-bottom:6px}
+.flash{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--teal);color:#fff;font:700 13px var(--fb);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none}
+.flash.show{opacity:1;transform:translate(-50%,0)}
+.mcell{border:0;cursor:pointer;color:var(--ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font:600 11.5px var(--fb);color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.toast .btn{margin-top:8px;padding:9px 12px;font-size:14px}
+.q .how{font:500 12.5px var(--fb);color:var(--muted);margin-top:3px}
 h3.sec{font:700 15px var(--fh);margin:18px 0 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -194,13 +200,13 @@ if (!S.days.includes(today)) { S.days.push(today); persist(); }
 
 // ── содержание (демо) ──
 const LUK = [
-  { q: 'Какую тему берём в работу после оценки?', opts: [['Ту, что набрала больше всего баллов', 1], ['Самую модную в соцсетях', 0], ['Где меньше конкурентов', 0]], why: 'Для этого мы и считаем баллы по каждой теме.', hint: 'Подсказка: зачем мы ставим баллы каждой теме?' },
-  { q: 'С чего начинаем поиск своей темы?', opts: [['С изучения чужих курсов', 0], ['С того, о чём вас уже спрашивают', 1], ['С покупки рекламы', 0]], why: 'Ваша тема уже видна в вопросах и благодарностях людей.', hint: 'Подсказка: вспомните, за что вас благодарили знакомые.' },
-  { q: 'Что делать, если нет твёрдого «да»?', opts: [['Всё равно начинать', 0], ['Бросить идею', 0], ['Пересмотреть оценку и выбрать заново', 1]], why: 'Твёрдое «да» важнее спешки.', hint: 'Подсказка: можно ли вернуться к оценке?' }
+  { q: 'Где в первую очередь искать свою тему?', opts: [['В модных темах соцсетей', 0], ['В том, о чём вас уже спрашивают', 1], ['Там, где меньше конкурентов', 0]], why: 'Ваша тема уже видна в вопросах и благодарностях людей.', hint: 'Подсказка: вспомните, с какими вопросами к вам приходят знакомые.' },
+  { q: 'Сколько тем записываем для начала?', opts: [['Одну, самую главную', 0], ['Чем больше, тем лучше', 0], ['От 3 до 5', 1]], why: 'Из 3–5 тем есть из чего выбрать, и список не утомляет.', hint: 'Подсказка: в видео был небольшой диапазон.' },
+  { q: 'Когда тема считается выбранной?', opts: [['Когда на неё есть твёрдое «да»', 1], ['Когда её одобрили знакомые', 0], ['Когда о ней много пишут', 0]], why: 'С этой темой вам работать месяцы, поэтому нужно твёрдое «да».', hint: 'Подсказка: в видео автор говорил о вашей готовности.' }
 ];
 const CRIT = ['Есть опыт и результаты', 'Нравится этим заниматься', 'Об этом спрашивают', 'Готовы за это платить'];
 const TASK = [
-  { q: 'Какая тема набрала больше всего баллов?', clar: 'А почему именно она? Что в ней для вас главное?' },
+  { q: 'Какую тему вы выбрали и сколько у неё баллов?', clar: 'А почему именно она? Что в ней для вас главное?' },
   { q: 'Что вас удивило в оценке?', clar: 'Интересно! Что перевесило: опыт или то, что об этом спрашивают?' },
   { q: 'С чего начнёте на этой неделе?', clar: 'Хорошо. Какой самый маленький первый шаг, минут на 15?' }
 ];
@@ -222,6 +228,13 @@ const starsNow = () => LEVELS().reduce((a, l) => a + (S.done.includes(l.id) ? S.
 const curIdx = () => { const L = LEVELS(); const i = L.findIndex(l => !S.done.includes(l.id)); return i < 0 ? L.length : i; };
 const PL = [[14, 430], [100, 366], [190, 300], [252, 218], [150, 150], [44, 96]];
 
+// картинки заранее, чтобы робот не появлялся с задержкой
+['welcome', 'listen', 'walk', 'walk-2', 'jump', 'bow', 'happy', 'hint', 'encourage', 'clarify', 'calm', 'avatar-80'].forEach(n => { const im = new Image(); im.src = I(n); });
+const flash = t => { let f = document.getElementById('flash'); if (!f) { f = document.createElement('div'); f.id = 'flash'; f.className = 'flash'; document.body.appendChild(f); } f.textContent = t; f.classList.add('show'); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove('show'), 1400); };
+// ответ и уточнение по отдельности, с точками
+const joinA = a => (Array.isArray(a) ? a : [a]).filter(Boolean).map(x => String(x).trim()).filter(Boolean).map(x => /[.!?…]$/.test(x) ? x : x + '.').join(' ');
+const nm = () => esc(S.name || '');
+
 // ── каркас ──
 const app = document.getElementById('app');
 let view = S.role ? (S.role === 'author' ? 'author' : (S.started ? 'map' : 'hello')) : 'roles';
@@ -239,9 +252,12 @@ function finishLevel(id, stars) {
   persist();
 }
 
+let lastView = null;
 function render() {
   const R = SCREENS[view] || SCREENS.roles;
-  app.innerHTML = testbar() + R();
+  const same = lastView === view, sy = window.scrollY, ss = app.querySelector('.scr')?.scrollTop || 0;
+  app.innerHTML = testbar() + R(); lastView = view;
+  if (same) { window.scrollTo(0, sy); const sc = app.querySelector('.scr'); if (sc) sc.scrollTop = ss; }
   app.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { S.role = b.dataset.role; persist(); go(S.role === 'author' ? 'author' : (S.started ? 'map' : 'hello')); });
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   (AFTER[view] || (() => {}))();
@@ -260,11 +276,15 @@ SCREENS.roles = () => `<div class="scr"><div class="roles">
 // ── участник: знакомство ──
 SCREENS.hello = () => `<div class="scr" style="background:linear-gradient(180deg,#DDEFF1 0%,var(--ivory) 60%)"><div class="pad" style="text-align:center">
   <img src="${I('welcome')}" style="display:block;margin:6px auto 0;width:180px;animation:bob 3s ease-in-out infinite" alt="${tutor()} машет рукой">
-  <div class="bubble" style="text-align:left;margin-top:-6px"><div class="who">${tutor()}</div>Здравствуйте! Я ${tutor()}, проведу вас по мастер-классу. Буду спрашивать, подсказывать и радоваться вашим находкам. Ответов «на оценку» здесь нет, есть ваши шаги.</div>
+  <div class="bubble" style="text-align:left;margin-top:-6px"><div class="who">${tutor()}</div>Здравствуйте! Я ${tutor()}, проведу вас по мастер-классу. Буду спрашивать, подсказывать и радоваться вашим находкам. Ошибиться здесь не страшно: я подскажу, и вы попробуете ещё раз.</div>
   <div style="text-align:left;margin-top:14px"><label class="k" for="nm">Как к вам обращаться?</label><input id="nm" class="in" style="margin-top:6px" maxlength="40" placeholder="Имя" value="${esc(S.name)}"></div>
-  <div style="display:flex;gap:8px;justify-content:center;margin:12px 0 14px;font:600 12px var(--fb);color:var(--muted)"><span class="pill">⭐ звёзды</span><span class="pill">🏅 медали</span><span class="pill">🔥 серия</span></div>
-  <button class="btn amber" id="start">Начнём!</button></div></div>`;
-AFTER.hello = () => { document.getElementById('start').onclick = () => { S.name = document.getElementById('nm').value.trim(); S.started = true; persist(); go('course'); }; };
+  <div class="note" style="text-align:left;margin:12px 0 14px;border-color:var(--amber)">⭐ звёзды за каждый уровень<br>🏅 медаль за пройденный урок<br>🔥 сколько дней подряд вы занимаетесь</div>
+  <button class="btn amber" id="start" ${S.name ? '' : 'disabled'}>Начнём!</button></div></div>`;
+AFTER.hello = () => {
+  const n = document.getElementById('nm'), b = document.getElementById('start');
+  n.oninput = () => { b.disabled = !n.value.trim(); };
+  b.onclick = () => { if (!n.value.trim()) return; S.name = n.value.trim(); S.started = true; persist(); go('course'); };
+};
 
 // ── карта курса ──
 SCREENS.course = () => {
@@ -272,10 +292,10 @@ SCREENS.course = () => {
   const isl = [[22, 14, '👋', 'Знакомство', 'done'], [176, 92, '🧭', 'Практика 1', medal ? 'done' : 'now'], [30, 170, '🗺', 'Практика 2', medal ? 'soon' : 'lock'], [182, 248, '🎡', 'Практика 3', 'lock'], [34, 326, '📝', 'Выводы', 'lock'], [176, 404, '🎁', 'Заключение и бонусы', 'lock']];
   return hud() + `<div class="scr"><div class="course"><svg width="320" height="480" style="position:absolute;left:0;top:0"><path d="M74 50 C 170 60, 236 98, 230 128 S 64 170, 84 206 S 246 246, 236 284 S 76 322, 88 362 S 236 402, 230 440" stroke="#C9A879" stroke-width="6" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
   ${isl.map(([x, y, ic, t, c]) => `<div class="isl ${c}" style="left:${x}px;top:${y}px" ${t === 'Практика 1' ? 'id="p1"' : ''}><div class="disc">${c === 'lock' ? '🔒' : ic}</div>${t}${c === 'now' ? '<div style="color:var(--rust);font-size:11px">идёте сейчас</div>' : ''}${c === 'done' ? '<div style="color:var(--ok);font-size:11px">пройдено</div>' : ''}${c === 'soon' ? '<div style="color:var(--teal2);font-size:11px">скоро, в полной версии</div>' : ''}</div>`).join('')}
-  <img src="${I('walk')}" style="position:absolute;left:${medal ? 104 : 118}px;top:${medal ? 128 : 48}px;width:54px" alt="${tutor()} идёт по тропе">
-  <div class="card"><div class="k">Мастер-класс (демо)</div><div class="tt">6 уроков · медалей ${medal ? 1 : 0} из 6</div><button class="btn" data-go="${medal ? 'awards' : 'map'}">${medal ? 'Мои награды и тетрадь' : 'Продолжить Практику 1'}</button></div></div></div>`;
+  <img src="${I('walk')}" style="position:absolute;left:${medal ? 104 : 118}px;top:${medal ? 128 : 48}px;width:54px" alt="${tutor()} идёт по тропе"></div>
+  <div class="card"><div class="k">Мастер-класс (демо)</div><div class="tt">6 уроков · медалей уроков ${medal ? 1 : 0} из 6</div><button class="btn" data-go="${medal ? 'awards' : 'map'}">${medal ? 'Мои награды и тетрадь' : 'Продолжить Практику 1'}</button></div></div>`;
 };
-AFTER.course = () => { const p = document.getElementById('p1'); if (p && !S.medal) p.onclick = () => go('map'); };
+AFTER.course = () => { const p = document.getElementById('p1'); if (p && !S.medal) p.onclick = () => go('map'); app.querySelectorAll('.isl.soon,.isl.lock').forEach(x => x.onclick = () => flash('Откроется в полной версии')); };
 
 // ── карта урока = «Проходка» ──
 SCREENS.map = () => {
@@ -283,16 +303,17 @@ SCREENS.map = () => {
   const plats = L.map((l, i) => { const [x, y] = PL[i]; const st = S.done.includes(l.id) ? 'done' : i === ci ? 'now' : 'lock'; const s = S.stars[l.id] || 0;
     return `<div class="plat ${st}" style="left:${x}px;top:${y}px"><span class="n">${st === 'done' ? '✓' : i + 1}</span>${st === 'done' ? `<span class="st">${'⭐'.repeat(s)}${'☆'.repeat(3 - s)}</span>` : `<span class="nm">${l.name}</span>`}</div>`; }).join('');
   const hi = Math.min(ci, L.length - 1), [hx, hy] = PL[hi];
-  const fl = PL[Math.min(L.length, 5)];
+  const fl = PL[L.length - 1];
   return hud('course') + `<div class="scr"><div class="level" id="lvl">
   <div class="cloud" style="left:20px;top:30px;width:70px;height:26px"></div><div class="cloud" style="left:220px;top:70px;width:90px;height:30px"></div>
   <div class="hill" style="left:-60px;bottom:-120px;width:260px;height:220px"></div><div class="hill" style="left:150px;bottom:-140px;width:300px;height:230px;background:#BFD9B6"></div>
-  ${plats}<div class="flag" style="left:${L.length === 6 ? 116 : fl[0] + 20}px;top:${L.length === 6 ? 40 : fl[1] - 56}px">🏁</div>
-  <img class="hero" id="hero" src="${I('walk')}" style="left:${hx + 5}px;top:${hy - 86}px" alt="${tutor()} на уровне ${hi + 1}">
+  ${plats}<div class="flag" style="left:${fl[0] + 72}px;top:${fl[1] - 56}px">🏁</div>
+  <img class="hero" id="hero" src="${I('walk')}" style="left:${hx + 5}px;top:${hy - 86}px" alt="${tutor()} на уровне ${hi + 1}"></div>
   <div class="card"><div class="k">${all ? 'Все уровни пройдены' : `Уровень ${ci + 1} из ${L.length} · осталось ${L.length - ci}`}</div><div class="tt">${all ? 'Медаль ждёт вас' : L[ci].title}</div><button class="btn amber" id="start">${all ? 'Получить медаль' : 'Начать уровень'}</button></div>
-</div></div>`;
+</div>`;
 };
 AFTER.map = () => {
+  podNo = false;
   const L = LEVELS(), ci = curIdx();
   document.getElementById('start').onclick = () => go(ci >= L.length ? 'final' : L[ci].id);
   // только что пройденный уровень: Тьютор прыгает с прошлой платформы на текущую и шагает
@@ -308,8 +329,8 @@ AFTER.map = () => {
 // ── уровень: видео ──
 SCREENS.video = () => hud('map') + `<div class="scr"><div style="padding:12px 12px 0;font:600 12px var(--fb);color:var(--muted)">Видео урока · Практика 1</div>
   <div class="vid" id="vid"><div><div class="play">▶</div><div style="margin-top:8px;opacity:.85">Здесь будет видео автора, целиком</div></div><div class="tc"><i id="tc"></i></div></div>
-  <div class="pad" style="padding-top:0"><div class="msg"><img class="av" src="${I('avatar-80')}" alt=""><div class="bubble"><div class="who">${tutor()}</div><b>Зачем:</b> найти тему, в которой вы уже сильны.<br><b>Что делать:</b> смотрите до конца, тетрадь держите рядом.<br><b>Дальше:</b> ${C.luk ? '3 выстрела из лука по главному из видео.' : 'запишете свои темы.'}</div></div>
-  <div style="margin-top:14px"><button class="btn" id="next" disabled>Посмотрено${C.luk ? ', к тесту' : ''}</button></div>
+  <div class="pad" style="padding-top:0"><div class="msg"><img class="av" src="${I('avatar-80')}" alt=""><div class="bubble"><div class="who">${tutor()}</div><b>Зачем:</b> найти тему, в которой вы уже сильны.<br><b>Что делать:</b> посмотрите до конца. Ответы потом запишете прямо здесь, они сохранятся в вашей тетради урока.<br><b>Дальше:</b> ${C.luk ? '3 выстрела из лука по главному из видео.' : 'запишете свои темы.'}</div></div>
+  <div style="margin-top:14px"><button class="btn" id="next" disabled>Посмотрено ✓</button></div>
   <p class="muted" style="text-align:center">В тесте видео заменено заглушкой: нажмите ▶, через 3 секунды кнопка откроется.</p></div></div>`;
 AFTER.video = () => {
   document.getElementById('vid').onclick = () => { document.getElementById('tc').style.width = '100%'; setTimeout(() => { const n = document.getElementById('next'); if (n) n.disabled = false; }, 3000); };
@@ -317,13 +338,14 @@ AFTER.video = () => {
 };
 
 // ── уровень: «Лук» ──
-let lukI = 0, lukHits = [];
+let lukI = +S.lukI || 0, lukMiss = Array.isArray(S.lukMiss) ? S.lukMiss : [];
+const lukSave = () => { S.lukI = lukI; S.lukMiss = lukMiss; persist(); };
 SCREENS.luk = () => {
-  const Q = LUK[lukI], pos = [[30, 116], [166, 96], [176, 250]];
+  const Q = LUK[lukI], pos = [[30, 138], [166, 118], [176, 272]];
   return hud('map') + `<div class="scr"><div class="range" id="range">
-  <div class="q">Выстрел ${lukI + 1} из 3. ${Q.q} 🎯</div>
+  <div class="q">Выстрел ${lukI + 1} из 3. ${Q.q} 🎯<div class="how">Нажмите на мишень с верным ответом</div></div>
   <div class="shots">${LUK.map((_, i) => `<i class="${i <= lukI ? 'on' : ''}"></i>`).join('')}</div>
-  ${Q.opts.map(([t, ok], i) => `<button class="tgt" data-i="${i}" style="left:${pos[i][0]}px;top:${pos[i][1]}px"><div class="ring"></div><div class="lab">${t}</div></button>`).join('')}
+  ${Q.opts.map(([t, ok], i) => `<button class="tgt" data-i="${i}" style="left:${pos[i][0]}px;top:${pos[i][1]}px"><div class="ring"></div><div class="lab">${esc(t)}</div></button>`).join('')}
   <img class="archer" src="${I('bow')}" alt="${tutor()} натягивает лук">
   <div class="arrow" id="arrow"></div>
   <div class="toast" id="toast"><img id="timg" src="${I('happy')}" alt=""><div id="tmsg"></div></div>
@@ -337,40 +359,54 @@ AFTER.luk = () => {
     if (busy) return; busy = true;
     const Q = LUK[lukI], ok = Q.opts[+t.dataset.i][1] === 1;
     const r = range.getBoundingClientRect(), b = t.querySelector('.ring').getBoundingClientRect();
-    const sy = r.height - AB, tx = b.left - r.left + b.width / 2, ty = b.top - r.top + b.height / 2, ang = Math.atan2(ty - sy, tx - AX) * 180 / Math.PI, rad = ang * Math.PI / 180;
+    let tx = b.left - r.left + b.width / 2, ty = b.top - r.top + b.height / 2;
+    // промах: стрела уходит мимо мишени, а не в центр
+    if (!ok) { const dx = b.width * .95; tx = tx + dx < r.width - 12 ? tx + dx : tx - dx; ty -= b.height * .6; }
+    const sy = r.height - AB, ang = Math.atan2(ty - sy, tx - AX) * 180 / Math.PI, rad = ang * Math.PI / 180;
     arrow.classList.remove('fly'); arrow.style.left = AX + 'px'; arrow.style.bottom = AB + 'px'; arrow.style.transform = `rotate(${ang}deg)`; void arrow.offsetWidth; arrow.classList.add('fly');
     arrow.style.left = (tx - 54 * Math.cos(rad)) + 'px'; arrow.style.bottom = (r.height - (ty - 54 * Math.sin(rad)) - 2) + 'px';
     setTimeout(() => {
       if (view !== 'luk' || !t.isConnected) return;
       t.classList.add(ok ? 'hit' : 'miss');
+      const first = !lukMiss[lukI];
+      if (!ok) { lukMiss[lukI] = 1; lukSave(); }
       document.getElementById('timg').src = I(ok ? 'happy' : 'hint');
-      document.getElementById('tmsg').innerHTML = ok ? `<b>В яблочко! +1 ⭐</b><br>${Q.why}` : `<b>Мимо, серия не сгорает.</b><br>${Q.hint}`;
+      document.getElementById('tmsg').innerHTML = (ok ? (first ? `<b>В яблочко! +1 ⭐</b><br>${Q.why}` : `<b>Верно, со второй попытки.</b><br>${Q.why}`) : `<b>Мимо, это не страшно.</b><br>${Q.hint}`)
+        + `<button class="btn amber" id="tnext">${ok ? (lukI < LUK.length - 1 ? 'Следующий выстрел' : 'Готово') : 'Попробовать ещё раз'}</button>`;
       toast.classList.add('show');
-      setTimeout(() => {
-        if (view !== 'luk' || !t.isConnected) return;
+      document.getElementById('tnext').onclick = () => {
+        if (view !== 'luk') return;
         toast.classList.remove('show');
-        if (ok) { lukHits[lukI] = 1; lukI++; if (lukI >= LUK.length) { lukI = 0; finishLevel('luk', 3); go('lukwin'); return; } render(); }
-        else { t.classList.remove('miss'); arrow.classList.remove('fly'); arrow.style.opacity = 0; setTimeout(() => arrow.style.opacity = '', 50); busy = false; }
-      }, ok ? 1500 : 2400);
+        if (ok) {
+          lukI++;
+          if (lukI >= LUK.length) { const hits = LUK.length - lukMiss.filter(Boolean).length; S.lukFirst = hits; S.lukLog = LUK.map((_, i) => !lukMiss[i]); if (hits === LUK.length) S.lukPerfect = true; lukI = 0; lukMiss = []; lukSave(); finishLevel('luk', Math.max(1, hits)); go('lukwin'); return; }
+          lukSave(); render();
+        } else { t.classList.remove('miss'); arrow.classList.remove('fly'); arrow.style.opacity = 0; setTimeout(() => arrow.style.opacity = '', 50); busy = false; }
+      };
     }, 560);
   });
 };
 const confetti = () => Array.from({ length: 18 }, (_, i) => `<i class="conf" style="left:${(i * 23) % 420}px;background:${['#E8A73A', '#1C4552', '#A8432F', '#8FC97F'][i % 4]};animation-delay:${(i % 6) * .4}s"></i>`).join('');
-SCREENS.lukwin = () => hud() + `<div class="scr"><div class="win"><div class="burst"></div>${confetti()}
-  <span class="plus" style="right:70px;top:60px">+3 ⭐</span>
+SCREENS.lukwin = () => {
+  const hits = S.lukFirst ?? 3, all = hits === LUK.length;
+  return hud() + `<div class="scr"><div class="win"><div class="burst"></div>${confetti()}
+  <span class="plus" style="right:70px;top:60px">+${S.stars.luk || hits} ⭐</span>
   <img src="${I('jump')}" style="position:relative;display:block;width:150px;margin:14px auto 0" alt="${tutor()} прыгает от радости">
-  <div class="pad" style="position:relative;text-align:center"><div class="h" style="font-size:20px">3 из 3 в цель!</div><div class="streak"><i>✓</i><i>✓</i><i>✓</i></div>
-  <div class="bubble" style="text-align:left;margin-top:8px"><div class="who">${tutor()}</div>Главное из видео у вас в руках. Теперь самое интересное: ваши собственные темы.</div>
+  <div class="pad" style="position:relative;text-align:center"><div class="h" style="font-size:20px">${all ? '3 из 3 с первого выстрела!' : 'Все 3 вопроса пройдены'}</div>
+  <div class="streak">${LUK.map((_, i) => `<i>${(Array.isArray(S.lukLog) ? S.lukLog[i] : i < hits) ? '✓' : '💡'}</i>`).join('')}</div>
+  ${all ? '' : `<div class="muted">С первого выстрела: ${hits} из 3, ${hits === 0 ? 'все' : LUK.length - hits === 1 ? 'один' : 'остальные'} с подсказкой.</div>`}
+  <div class="bubble" style="text-align:left;margin-top:8px"><div class="who">${tutor()}</div>${S.name ? nm() + ', главное' : 'Главное'} из видео у вас в руках. Дальше самое интересное: ваши собственные темы.</div>
   <div style="margin:12px 0 6px;font:600 12px var(--fb);color:var(--muted);text-align:left">До медали урока</div><div class="meter"><i style="width:${Math.round(100 * curIdx() / LEVELS().length)}%"></i></div>
-  <div style="margin-top:14px"><button class="btn amber" data-go="map">Дальше: мои темы</button></div></div></div></div>`;
+  <div style="margin-top:14px"><button class="btn amber" data-go="map">К карте урока</button></div></div></div></div>`;
+};
 
 // ── уровень: мои темы ──
 SCREENS.themes = () => hud('map') + `<div class="scr"><div class="pad">
   <div style="display:flex;gap:6px;align-items:flex-end"><img src="${I('listen')}" style="width:84px;flex:0 0 auto" alt="${tutor()} слушает"><div class="bubble" style="flex:1"><div class="who">${tutor()} · слушает</div>Запишите 3–5 тем, в которых вы разбираетесь. Подсказка: о чём вас спрашивают знакомые? За что благодарят?</div></div>
   <div class="chips" id="chips">${S.themes.map((t, i) => `<span class="chip">${esc(t)}<button data-del="${i}" aria-label="Убрать тему">×</button></span>`).join('')}</div>
-  <div style="display:flex;gap:8px;margin-top:12px"><input id="tin" class="in" maxlength="60" placeholder="Например: спокойный сон ребёнка"><button class="send" id="tadd" aria-label="Добавить тему">＋</button></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><input id="tin" class="in" maxlength="60" placeholder="Например: уверенность в себе"><button class="send" id="tadd" aria-label="Добавить тему">＋</button></div>
   <p class="muted">Можно голосом: нажмите 🎤 на клавиатуре телефона.</p>
-  <button class="btn amber" id="next" ${S.themes.length < 3 ? 'disabled' : ''}>${S.themes.length < 3 ? `Нужно ещё ${3 - S.themes.length}` : `${S.themes.length} ${S.themes.length < 5 ? 'темы' : 'тем'}, к оценке`}</button></div></div>`;
+  <button class="btn amber" id="next" ${S.themes.length < 3 ? 'disabled' : ''}>${S.themes.length < 3 ? `Нужно ещё ${3 - S.themes.length}` : `Готово: ${S.themes.length} ${plural(S.themes.length, 'тема', 'темы', 'тем')}`}</button></div></div>`;
 AFTER.themes = () => {
   const add = () => { const v = document.getElementById('tin').value.trim(); if (!v || S.themes.length >= 5 || S.themes.includes(v)) return; S.themes.push(v); persist(); render(); document.getElementById('tin').focus(); };
   document.getElementById('tadd').onclick = add;
@@ -380,73 +416,83 @@ AFTER.themes = () => {
 };
 
 // ── уровень: оценка ──
-let scI = 0;
+let scI = 0, rescore = false;
 SCREENS.scores = () => {
   const t = S.themes[scI], v = Array.isArray(S.scores[sk(t)]) ? S.scores[sk(t)] : (S.scores[sk(t)] = [0, 0, 0, 0]), sum = v.reduce((a, b) => a + b, 0), full = v.every(x => x > 0);
   return hud('map') + `<div class="scr"><div class="pad">
   <div class="k">Оценка · тема ${scI + 1} из ${S.themes.length}</div>
   <div class="h" style="font-size:17px;margin:2px 0 4px">${esc(t)}</div>
-  <div class="muted">Нажмите от 1 до 5 по каждому критерию. Сумму посчитаю сам.</div>
+  <div class="muted">Нажмите от 1 до 5 по каждому критерию: 1 = совсем нет, 5 = точно да. Сумму посчитаю сам.</div>
   ${CRIT.map((c, ci) => `<div class="crit"><div class="l">${c}<span>${v[ci] || ''}</span></div><div class="sc">${[1, 2, 3, 4, 5].map(i => `<button data-c="${ci}" data-v="${i}" class="${i <= v[ci] ? 'on' : ''}">${i}</button>`).join('')}</div></div>`).join('')}
   <div class="sum">Сумма баллов<b>${sum} / 20</b></div>
-  <div style="margin-top:12px"><button class="btn amber" id="next" ${full ? '' : 'disabled'}>${scI < S.themes.length - 1 ? 'Следующая тема' : 'К пьедесталу'}</button></div></div></div>`;
+  <div class="row2" style="margin-top:12px">${scI > 0 ? '<button class="btn ghost" id="prev">‹ Прошлая тема</button>' : ''}<button class="btn amber" id="next" ${full ? '' : 'disabled'}>${scI < S.themes.length - 1 ? 'Следующая тема' : rescore ? 'К пьедесталу' : 'Готово'}</button></div></div></div>`;
 };
 AFTER.scores = () => {
   app.querySelectorAll('.crit .sc button').forEach(b => b.onclick = () => { const t = S.themes[scI]; S.scores[sk(t)][+b.dataset.c] = +b.dataset.v; persist(); render(); });
-  document.getElementById('next').onclick = () => { if (scI < S.themes.length - 1) { scI++; render(); } else { scI = 0; finishLevel('scores', 3); go('map'); } };
+  const pv = document.getElementById('prev'); if (pv) pv.onclick = () => { scI--; go('scores'); };
+  document.getElementById('next').onclick = () => { if (scI < S.themes.length - 1) { scI++; go('scores'); } else { scI = 0; if (rescore) { rescore = false; S.pick = 0; persist(); go('podium'); } else { finishLevel('scores', 3); go('map'); } } };
 };
+const chosen = () => { const r = ranked(); return r[Math.min(S.pick || 0, r.length - 1)] || ['ваша тема', 0]; };
 const ranked = () => S.themes.map(t => [t, (Array.isArray(S.scores[sk(t)]) ? S.scores[sk(t)] : []).reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]);
 
 // ── уровень: пьедестал ──
+let podNo = false;
 SCREENS.podium = () => {
-  const r = ranked(), [a, b, c] = [r[0], r[1], r[2]];
+  const r = ranked(), [a, b, c] = [r[0], r[1], r[2]], ch = chosen(), nextI = r.length > 1 ? ((S.pick || 0) + 1) % r.length : -1;
   const pod = (x, cls, n) => x ? `<div class="pod ${cls}">${n === 1 ? `<img src="${I('jump')}" style="width:64px;display:block;margin:0 auto -6px" alt="">` : ''}${esc(x[0])}<div class="pts">${x[1]} ${plural(x[1], 'балл', 'балла', 'баллов')}</div><div class="col">${n}</div></div>` : '';
   return hud('map') + `<div class="scr"><div class="win pad">
   <div class="h" style="font-size:18px;text-align:center">Ваш пьедестал тем</div>
   <div class="podium">${pod(b, 'p2', 2)}${pod(a, 'p1', 1)}${pod(c, 'p3', 3)}</div>
-  <div class="bubble" style="margin-top:12px"><div class="who">${tutor()}</div>Проверьте себя: готовы заниматься темой «${esc(a[0])}» ближайшие месяцы? Ответьте твёрдо.</div>
-  <div class="row2" style="margin-top:10px"><button class="btn amber" id="yes">Да, твёрдо</button><button class="btn ghost" id="no" style="font-size:13.5px">Пока нет, пересмотрю</button></div>
-  <div id="noMsg"></div></div></div>`;
+  ${podNo ? `<div class="msg" style="margin-top:12px"><img class="pose" src="${I('encourage')}" alt=""><div class="bubble"><div class="who">${tutor()}</div>Так и задумано: выбираем, пока не будет твёрдого «да». Звёзды за пройденное остаются. Можно пересмотреть оценку${nextI >= 0 ? ' или проверить другую тему' : ''}.</div></div>
+  <div style="margin-top:10px;display:grid;gap:8px"><button class="btn" id="rescore">Пересмотреть оценку</button>${nextI >= 0 ? `<button class="btn ghost" id="other">Проверить тему «${esc(r[nextI][0])}»</button>` : ''}</div>`
+  : `<div class="bubble" style="margin-top:12px"><div class="who">${tutor()}</div>${S.name ? nm() + ', проверьте' : 'Проверьте'} себя: готовы заниматься темой «${esc(ch[0])}» ближайшие месяцы? Ответьте твёрдо.</div>
+  <div class="row2" style="margin-top:10px"><button class="btn amber" id="yes">Да, твёрдо</button><button class="btn ghost" id="no" style="font-size:13.5px">Пока нет</button></div>`}
+  </div></div>`;
 };
 AFTER.podium = () => {
-  document.getElementById('yes').onclick = () => { S.yes = true; finishLevel('podium', 3); go('map'); };
-  document.getElementById('no').onclick = () => {
-    document.getElementById('noMsg').innerHTML = `<div class="msg" style="margin-top:12px"><img class="pose" src="${I('encourage')}" alt=""><div class="bubble"><div class="who">${tutor()}</div>Так и задумано: пересматриваем, пока не будет твёрдого «да». Вернёмся к оценке.</div></div><div style="margin-top:10px"><button class="btn" id="back">Пересмотреть оценку</button></div>`;
-    document.getElementById('back').onclick = () => { S.done = S.done.filter(x => x !== 'scores'); delete S.stars.scores; persist(); scI = 0; go('scores'); };
-  };
+  const $ = id => document.getElementById(id);
+  if ($('yes')) $('yes').onclick = () => { S.yes = true; finishLevel('podium', 3); go('map'); };
+  if ($('no')) $('no').onclick = () => { podNo = true; render(); };
+  if ($('rescore')) $('rescore').onclick = () => { podNo = false; rescore = true; scI = 0; go('scores'); };
+  if ($('other')) $('other').onclick = () => { const r = ranked(); S.pick = ((S.pick || 0) + 1) % r.length; persist(); podNo = false; render(); };
 };
 
 // ── уровень: задание с Тьютором ──
 // В тесте отклики Тьютора заготовлены: на каждый вопрос одно уточнение, потом «записал». Живой ИИ: серверный режим (A10).
-let chat = [], tq = 0, tround = 0, waiting = false;
+let chat = [], tq = 0, tround = 0, waiting = false, keepFocus = false;
 const startTask = () => { chat = [{ who: 't', kind: 'задание', text: `Вопрос 1 из 3. ${TASK[0].q}` }]; tq = 0; tround = 0; waiting = false; S.answers = []; persist(); };
 SCREENS.task = () => {
   if (!chat.length) startTask();
   return hud('map') + `<div class="scr" id="cs"><div class="chat">${chat.map(m => m.who === 'me' ? `<div class="msg me"><div class="bubble">${esc(m.text)}</div></div>`
     : `<div class="msg">${m.pose ? `<img class="pose" src="${I(m.pose)}" alt="">` : `<img class="av" src="${I('avatar-80')}" alt="">`}<div class="bubble"><div class="who">${tutor()}${m.kind ? ' · ' + m.kind : ''}</div>${m.typing ? '<span class="typing"><i></i><i></i><i></i></span>' : esc(m.text)}</div></div>`).join('')}
   ${tq >= TASK.length ? `<button class="btn amber" id="done">Получить медаль</button>` : ''}</div>
-  ${tq < TASK.length ? `<div class="compose"><textarea id="ans" class="in" placeholder="Ответьте текстом или голосом…" maxlength="400">${chat.length === 1 && ranked()[0] ? esc(ranked()[0][0] + ', ' + ranked()[0][1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
+  ${tq < TASK.length ? `<div class="compose"><textarea id="ans" class="in" enterkeyhint="send" placeholder="Ответьте текстом или голосом…" maxlength="400">${chat.length === 1 && ranked()[0] ? esc(chosen()[0] + ', ' + chosen()[1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
 };
 AFTER.task = () => {
   const cs = document.getElementById('cs'); cs.scrollTop = cs.scrollHeight;
   const done = document.getElementById('done'); if (done) done.onclick = () => { finishLevel('task', 3); go('final'); };
   const send = document.getElementById('send'); if (!send) return;
+  const ta = document.getElementById('ans');
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, 132) + 'px'; };
+  ta.oninput = grow; grow();
+  if (keepFocus) { keepFocus = false; ta.focus(); }
+  ta.onkeydown = e => { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send.click(); } };
   send.onclick = () => {
     if (waiting) return;
     const v = document.getElementById('ans').value.trim(); if (!v) return;
-    waiting = true; send.disabled = true;
+    keepFocus = document.activeElement === ta || document.activeElement === send; waiting = true; send.disabled = true;
     chat.push({ who: 'me', text: v });
     if (C.gentle && DISTRESS.test(v)) {
       S.flags.push({ at: new Date().toISOString(), name: S.name || 'Вы' }); persist();
       chat = []; waiting = false; go('gentle'); return;
     }
-    S.answers[tq] = (S.answers[tq] ? S.answers[tq] + ' ' : '') + v; persist();
+    S.answers[tq] = [...(Array.isArray(S.answers[tq]) ? S.answers[tq] : []), v]; persist();
     chat.push({ who: 't', typing: true }); render();
     setTimeout(() => {
       chat = chat.filter(m => !m.typing); waiting = false;
       if (tround === 0) { chat.push({ who: 't', kind: 'уточняет', pose: 'clarify', text: TASK[tq].clar }); tround = 1; }
       else { tq++; tround = 0; chat.push({ who: 't', text: tq < TASK.length ? `Записал в тетрадь. Вопрос ${tq + 1} из 3. ${TASK[tq].q}` : 'Записал в тетрадь. Вы прошли все уровни урока!' }); }
-      if (view === 'task') render();
+      if (view === 'task') { keepFocus = keepFocus || document.activeElement?.id === 'ans'; render(); }
     }, 900);
   };
 };
@@ -459,42 +505,49 @@ SCREENS.gentle = () => `<div class="scr calm"><img src="${I('calm')}" style="dis
 AFTER.gentle = () => { document.getElementById('later').onclick = () => go('map'); };
 
 // ── финал ──
+const resultHTML = r => `<b>Моя тема:</b> ${esc(r.theme)}, ${r.sum} из 20 баллов.${r.why ? `<br><b>Почему она:</b> ${esc(r.why)}` : ''}${r.a2 ? `<br><b>Что удивило:</b> ${esc(r.a2)}` : ''}${r.a3 ? `<br><b>Первый шаг:</b> ${esc(r.a3)}` : ''}<br><b>Готовность:</b> твёрдое «да».`;
 SCREENS.final = () => {
-  const top = ranked()[0] || ['ваша тема', 0];
-  if (!S.medal) { S.medal = true; S.result = { theme: top[0], sum: top[1], a2: S.answers[1] || '', a3: S.answers[2] || '' }; persist(); }
+  const top = chosen();
+  if (!S.medal) { S.medal = true; S.result = { theme: top[0], sum: top[1], why: joinA(Array.isArray(S.answers[0]) ? S.answers[0].slice(1) : []), a2: joinA(S.answers[1]), a3: joinA(S.answers[2]) }; persist(); }
   const r = S.result;
   return hud() + `<div class="scr"><div class="win">${confetti()}<div class="medal"><div class="rays"></div><div class="ribbon"></div><div class="coin">🧭</div></div>
-  <div class="pad" style="text-align:center;padding-top:0;position:relative"><div class="h" style="font-size:20px">Медаль «${esc(C.medal || 'Тема найдена')}»</div><div class="muted" style="margin:4px 0 10px">${starsNow()} ⭐ из ${maxStars()} · ${LEVELS().length} уровней</div>
-  <div class="result"><div class="k" style="color:var(--rust);margin-bottom:4px">Ваш результат в тетради</div>Моя тема: ${esc(r.theme)}, ${r.sum} из 20 баллов.${r.a2 ? `<br>Что удивило: ${esc(r.a2)}` : ''}${r.a3 ? `<br>Первый шаг: ${esc(r.a3)}` : ''}<br>Готовность: твёрдое «да».</div>
+  <div class="pad" style="text-align:center;padding-top:0;position:relative">${S.name ? `<div style="font:700 14px var(--fb);color:var(--teal2)">Поздравляю, ${nm()}!</div>` : ''}<div class="h" style="font-size:20px">Медаль «${esc(C.medal || 'Тема найдена')}»</div><div class="muted" style="margin:4px 0 10px">${starsNow()} ⭐ из ${maxStars()} · ${LEVELS().length} уровней</div>
+  <div class="result"><div class="k" style="color:var(--rust);margin-bottom:4px">Ваш результат в тетради</div>${resultHTML(r)}</div>
   <div class="row2" style="margin-top:12px"><button class="btn ghost" data-go="awards">Тетрадь</button><button class="btn amber" data-go="course">К карте курса</button></div></div></div></div>`;
 };
 
 // ── награды и тетрадь ──
 SCREENS.awards = () => {
-  const md = [['🧭', C.medal || 'Тема найдена', S.medal], ['🎯', 'Точно в цель', S.done.includes('luk')], ['🔥', 'Серия 3 дня', streak() >= 3], ['🗣', 'Ответ голосом', false], ['🗺', 'Путь клиента', false], ['🏆', 'Мастер-класс', false]];
-  return hud('course') + `<div class="scr"><div class="pad"><div class="h" style="font-size:17px;margin-bottom:10px">Медали · ${md.filter(m => m[2]).length} из 6</div>
-  <div class="grid3">${md.map(([e, t, on]) => `<div class="mcell ${on ? '' : 'lock'}"><div class="c">${e}</div>${esc(t)}</div>`).join('')}</div>
+  const ach = [...(C.luk ? [['🎯', 'Точно в цель', !!S.lukPerfect, 'Все 3 выстрела «Лука» с первого раза.']] : []), ['🔥', 'Серия 3 дня', streak() >= 3, 'Заходите в урок 3 дня подряд.'], ['🗣', 'Ответ голосом', false, 'Ответьте Тьютору голосом. В полной версии.'], ['🗺', 'Путь клиента', false, 'Пройдите Практику 2. В полной версии.'], ['🏆', 'Мастер-класс', false, 'Пройдите все 6 уроков. В полной версии.']];
+  return hud('course') + `<div class="scr"><div class="pad">
+  <div class="h" style="font-size:17px;margin-bottom:10px">Медали уроков · ${S.medal ? 1 : 0} из 6</div>
+  <div class="grid3"><button class="mcell ${S.medal ? '' : 'lock'}" data-tip="Медаль Практики 1: пройдите все уровни урока."><div class="c">🧭</div>${esc(C.medal || 'Тема найдена')}</button><button class="mcell lock" data-tip="Медаль Практики 2. Скоро, в полной версии."><div class="c">🗺</div>Практика 2</button><button class="mcell lock" data-tip="Медали остальных уроков. Скоро, в полной версии."><div class="c">＋4</div>ещё 4 урока</button></div>
+  <div class="h" style="font-size:17px;margin:16px 0 10px">Достижения · ${ach.filter(m => m[2]).length} из ${ach.length}</div>
+  <div class="grid3">${ach.map(([e, t, on, tip]) => `<button class="mcell ${on ? '' : 'lock'}" data-tip="${esc(tip)}"><div class="c">${e}</div>${esc(t)}</button>`).join('')}</div>
+  <div class="note" id="tip" style="display:none"></div>
   <div class="h" style="font-size:17px;margin:16px 0 2px">Тетрадь</div>
-  ${S.result ? `<div class="note"><b>Практика 1 · моя тема</b><br>${esc(S.result.theme)}, ${S.result.sum} из 20. Готовность: твёрдое «да».</div>` : `<div class="note" style="opacity:.6"><b>Практика 1</b><br>Результат появится после урока</div>`}
-  <div class="note" style="opacity:.55"><b>Практика 2 · путь клиента</b><br>Откроется после Практики 1</div></div></div>`;
+  ${S.result ? `<div class="note"><b>Практика 1 · моя тема</b><br>${resultHTML(S.result)}</div>` : `<div class="note" style="opacity:.6"><b>Практика 1</b><br>Результат появится после урока</div>`}
+  <div class="note" style="opacity:.55"><b>Практика 2 · путь клиента</b><br>Скоро, в полной версии</div></div></div>`;
 };
+AFTER.awards = () => { const tip = document.getElementById('tip'); app.querySelectorAll('[data-tip]').forEach(b => b.onclick = () => { tip.style.display = ''; tip.textContent = b.dataset.tip; }); };
 
 // ── автор: кабинет ──
 SCREENS.author = () => {
   const L = LEVELS(), ci = curIdx(), you = S.started ? [[`Вы${S.name ? ' (' + S.name + ')' : ''}`, S.medal ? L.length + 1 : Math.min(ci + 1, L.length), '', 1]] : [];
   const rows = [...DEMO.map(d => [...d, 0]), ...you];
-  const status = (l, t, me) => l > L.length ? '<span class="tag ok">🏅 медаль</span>' : t ? `<span class="tag">${esc(t)}</span>` : me ? `<span class="tag ok">уровень ${l}</span>` : '';
+  const status = (l, t, me) => me && S.flags.length ? '<span class="tag">пометка</span>' : l > L.length ? '<span class="tag ok">🏅 медаль</span>' : t ? `<span class="tag">${esc(t)}</span>` : me ? `<span class="tag ok">уровень ${l}</span>` : '';
   const help = DEMO.filter(d => d[2]).length + (S.flags.length ? 1 : 0);
   return `<div class="hud"><span class="pill">Кабинет автора</span><span class="muted" style="margin-left:auto">Практика 1 · поток (демо)</span></div><div class="scr"><div class="pad">
   <div class="kpi"><div><b>${rows.length}</b>участников</div><div><b>${rows.filter(r => r[1] > L.length).length}</b>с медалью</div><div><b>${help}</b>нужна помощь</div></div>
+  ${S.flags.length ? `<div class="note" style="border-color:var(--rust);margin:0 0 10px"><b>Бережный режим: пометка</b><br>${esc(S.flags[S.flags.length - 1].name)}: сообщение о тяжёлом состоянии, ${new Date(S.flags[S.flags.length - 1].at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. Свяжитесь с участником.</div>` : ''}
   <table class="tbl">${rows.map(([n, l, t, me]) => `<tr${me ? ' style="background:#FFF6DF"' : ''}><td style="font-weight:600">${esc(n)}</td><td><div class="dots">${L.map((lv, i) => `<i class="${me ? (S.done.includes(lv.id) ? 'd' : i === ci && !S.medal ? 'c' : '') : i + 1 < l ? 'd' : i + 1 === l ? 'c' : ''}"></i>`).join('')}</div></td><td>${status(l, t, me)}</td></tr>`).join('')}</table>
-  <div class="note"><b>Где застревают:</b> уровень «Оценка», 1 участник 2 дня. Без рейтинга участников.</div>
-  ${S.result ? `<div class="note"><b>Тетрадь: ${esc(S.name || 'вы')}</b><br>Тема: ${esc(S.result.theme)}, ${S.result.sum} из 20.</div>` : ''}
-  ${S.flags.length ? `<div class="note" style="border-color:var(--rust)"><b>Бережный режим: пометка</b><br>${esc(S.flags[S.flags.length - 1].name)}: сообщение о тяжёлом состоянии, ${new Date(S.flags[S.flags.length - 1].at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. Свяжитесь с участником.</div>` : ''}
+  <div class="legend"><span><i style="background:var(--teal)"></i>пройден</span><span><i style="background:var(--amber)"></i>сейчас на нём</span><span><i style="background:var(--line)"></i>впереди</span></div>
+  <div class="note"><b>Где застревают:</b> уровень «Оценка», 1 участник 2 дня. Участники не видят результатов друг друга.</div>
+  ${S.result ? `<div class="note"><b>Тетрадь: ${esc(S.name || 'вы')}</b><br>${resultHTML(S.result)}</div>` : ''}
 
   <h3 class="sec">Настройки урока</h3>
-  <button class="tog" id="tg-gentle"><span>Бережный режим<small>Если участник напишет о тяжёлом состоянии, ${tutor()} ответит спокойно, без игры, а вам придёт пометка. Нужен психологам и всем, у кого личные темы.</small></span><span class="sw ${C.gentle ? 'on' : ''}"></span></button>
-  <button class="tog" id="tg-luk"><span>Тест «Лук» в уроке<small>3 вопроса по видео и тетради, где у вас есть прямой ответ.</small></span><span class="sw ${C.luk ? 'on' : ''}"></span></button>
+  <button class="tog" id="tg-gentle"><span>Бережный режим<small>Если участник напишет о тяжёлом состоянии, ${tutor()} ответит спокойно, без игры, а у вас в кабинете появится пометка. Полезно психологам и всем, кто работает с личными темами.</small></span><span class="sw ${C.gentle ? 'on' : ''}"></span></button>
+  <button class="tog" id="tg-luk"><span>Тест «Лук» в уроке<small>3 вопроса по видео урока, у каждого один верный ответ. Меняйте до старта потока: кто уже идёт по уроку, вернётся на этот уровень.</small></span><span class="sw ${C.luk ? 'on' : ''}"></span></button>
   <div class="field"><label for="f-tutor">Имя персонажа</label><input id="f-tutor" class="in" maxlength="30" value="${esc(C.tutor)}"><div class="muted" style="font-size:12px;margin-top:6px">Меняется только имя. Образ и речь персонажа остаются прежними.</div></div>
   <div class="field"><label for="f-medal">Название медали урока</label><input id="f-medal" class="in" maxlength="30" value="${esc(C.medal)}"></div>
 
@@ -505,11 +558,11 @@ SCREENS.author = () => {
   </div></div>`;
 };
 AFTER.author = () => {
-  document.getElementById('tg-gentle').onclick = () => { C.gentle = !C.gentle; persist(); render(); };
-  document.getElementById('tg-luk').onclick = () => { C.luk = !C.luk; persist(); render(); };
-  const f = (id, k, d) => { const el = document.getElementById(id); el.oninput = () => { C[k] = el.value.trim() || d; persist(); }; el.onblur = () => { if (!el.value.trim()) el.value = d; }; };
+  document.getElementById('tg-gentle').onclick = () => { C.gentle = !C.gentle; persist(); render(); flash('Сохранено ✓'); };
+  document.getElementById('tg-luk').onclick = () => { C.luk = !C.luk; persist(); render(); flash('Сохранено ✓'); };
+  const f = (id, k, d) => { const el = document.getElementById(id); let was = el.value; el.onfocus = () => { was = el.value; }; el.oninput = () => { C[k] = el.value.trim() || d; persist(); }; el.onblur = () => { if (!el.value.trim()) el.value = d; if (el.value !== was) flash('Сохранено ✓'); }; };
   f('f-tutor', 'tutor', 'Тьютор Тьюторович'); f('f-medal', 'medal', 'Тема найдена');
-  document.getElementById('reset').onclick = () => { if (!confirm('Сбросить прогресс участника в этом браузере? Настройки автора останутся.')) return; S = Object.assign(freshState(), { role: 'author', days: [today] }); chat = []; lukI = 0; scI = 0; persist(); render(); };
+  document.getElementById('reset').onclick = () => { if (!confirm('Сбросить прогресс участника в этом браузере? Настройки автора останутся.')) return; S = Object.assign(freshState(), { role: 'author', days: [today] }); chat = []; lukI = 0; lukMiss = []; scI = 0; rescore = false; podNo = false; persist(); render(); };
 };
 
 render();
