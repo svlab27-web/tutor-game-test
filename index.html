@@ -136,6 +136,7 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 .msg.me .bubble{background:var(--teal);color:#fff;box-shadow:none;border-bottom-right-radius:6px}
 .msg .bubble{border-bottom-left-radius:6px;max-width:78%}
 .compose{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.compose{flex-wrap:wrap}.compose .hintb{border:0;background:#FFF3D6;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer}
 .compose textarea{flex:1;resize:none;height:48px;max-height:132px;line-height:1.35}
 .send{width:48px;height:48px;border-radius:50%;border:0;background:var(--amber);font-size:20px;box-shadow:0 3px 0 #b47d1d;cursor:pointer;flex:0 0 auto}
 .typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--teal2);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -212,11 +213,22 @@ const LUK = [
   { q: 'Когда тема считается выбранной?', opts: [['Когда на неё есть твёрдое «да»', 1], ['Когда её одобрили знакомые', 0], ['Когда о ней много пишут', 0]], why: 'С этой темой вам работать месяцы, поэтому нужно твёрдое «да».', hint: 'Подсказка: в видео автор говорил о вашей готовности.' }
 ];
 const CRIT = ['Есть опыт и результаты', 'Нравится этим заниматься', 'Об этом спрашивают', 'Готовы за это платить'];
+// задание: у каждого вопроса пример, подсказка и уточнение; {T} = выбранная тема
 const TASK = [
-  { q: 'Какую тему вы выбрали и сколько у неё баллов?', clar: 'А почему именно она? Что в ней для вас главное?' },
-  { q: 'Какая тема оказалась выше или ниже, чем вы ожидали?', ex: 'Например: «Сон оказался выше тревоги, потому что о нём чаще спрашивают».', clar: 'Понятно. А что сильнее всего повлияло на баллы: ваш опыт, интерес или то, что об этом спрашивают?', scores: true },
-  { q: 'С чего начнёте на этой неделе?', clar: 'Хорошо. Какой самый маленький первый шаг, минут на 15?' }
+  { q: 'Какую тему вы выбрали и сколько у неё баллов?', ex: 'Ответ уже в поле ниже, просто нажмите ➤.',
+    help: 'Посмотрите на свой пьедестал: тема, на которую вы ответили твёрдое «да», и есть ваша. Её название и баллы уже подставлены в поле ответа, просто нажмите ➤.',
+    clar: 'А почему именно она? Что в ней для вас главное?', clarEx: 'Например: «Я хорошо в этом разбираюсь, и у меня много историй клиентов».',
+    clarHelp: 'Напишите одну-две причины, почему эта тема ваша. Подойдёт любая: опыт, результаты клиентов, интерес, о ней чаще всего спрашивают.' },
+  { q: 'Какая тема оказалась выше или ниже, чем вы ожидали?', scores: true, ex: 'Например: «Сон оказался выше тревоги, потому что о нём чаще спрашивают». Если всё совпало, так и напишите.',
+    help: 'Вспомните, какую тему вы считали главной до оценки, и сравните с баллами выше. Совпало? Напишите «всё совпало». Не совпало? Напишите, какая тема удивила.',
+    clar: 'Понятно. А что сильнее всего повлияло на баллы: ваш опыт, интерес или то, что об этом спрашивают?', clarEx: 'Можно назвать одно или несколько.',
+    clarHelp: 'Посмотрите, по какому критерию у темы-победителя самые высокие баллы: опыт, «нравится», «спрашивают» или «готовы платить». Его и назовите.' },
+  { q: 'Какой первый маленький шаг по теме «{T}» вы сделаете на этой неделе?', ex: 'Шаг: одно конкретное дело на 15–30 минут. Например:\n• записать 5 вопросов, которые вам задают по этой теме;\n• рассказать о теме двум знакомым и спросить, что им интересно;\n• набросать план первого поста.',
+    help: 'Выберите одно дело из примеров выше или своё. Главное, чтобы его можно было сделать за 15–30 минут. Например: «Запишу 5 вопросов, которые мне задают».',
+    clar: 'Хорошо. В какой день и во сколько вы это сделаете?', clarEx: 'Например: «В среду вечером, после работы».',
+    clarHelp: 'Назовите день недели и примерное время. Так шаг не потеряется среди дел.' }
 ];
+const HELP = /(не знаю|подскаж|помоги|помогите|не понял|не понимаю|имеешь в виду|имеете в виду|что значит|что это значит|как это|непонятно|\?\s*$)/i;
 const DISTRESS = /(не хочу жить|жить не хочется|покончить с собой|суицид|убить себя|не вижу смысла жить|нет сил жить|хочу умереть)/i;
 // демо-тетради участников (вымышленные взрослые), для карточки в кабинете автора
 const DEMO_CARD = {
@@ -498,13 +510,15 @@ AFTER.podium = () => {
 // ── уровень: задание с Тьютором ──
 // В тесте отклики Тьютора заготовлены: на каждый вопрос одно уточнение, потом «записал». Живой ИИ: серверный режим (A10).
 let chat = [], tq = 0, tround = 0, waiting = false, keepFocus = false;
-const startTask = () => { chat = [{ who: 't', kind: 'задание', text: `Вопрос 1 из 3. ${TASK[0].q}` }]; tq = 0; tround = 0; waiting = false; S.answers = []; persist(); };
+const qText = i => TASK[i].q.replace('{T}', chosen()[0]);
+const qMsg = i => `Вопрос ${i + 1} из 3. ${qText(i)}${TASK[i].scores && ranked().length ? `\n\nВаши баллы:\n${ranked().map(([t, n]) => `${t}: ${n} из 20`).join('\n')}` : ''}${TASK[i].ex ? '\n\n' + TASK[i].ex : ''}`;
+const startTask = () => { chat = [{ who: 't', kind: 'задание', text: 'Последний шаг урока: 3 коротких вопроса.\n\nЗачем: превратить выбранную тему в ваш план на неделю.\n\nЧто будет с ответами: я запишу их в вашу тетрадь. Вы увидите их на экране медали, а автор курса прочитает и даст обратную связь.\n\nНе знаете, что ответить? Нажмите «💡 Подсказка» или напишите «подскажи».' }, { who: 't', kind: 'вопрос', text: qMsg(0) }]; tq = 0; tround = 0; waiting = false; S.answers = []; persist(); };
 SCREENS.task = () => {
   if (!chat.length) startTask();
   return hud('map') + `<div class="scr" id="cs"><div class="chat">${chat.map(m => m.who === 'me' ? `<div class="msg me"><div class="bubble">${esc(m.text)}</div></div>`
     : `<div class="msg">${m.pose ? `<img class="pose" src="${I(m.pose)}" alt="">` : `<img class="av" src="${I('avatar-80')}" alt="">`}<div class="bubble"><div class="who">${tutor()}${m.kind ? ' · ' + m.kind : ''}</div>${m.typing ? '<span class="typing"><i></i><i></i><i></i></span>' : `<span style="white-space:pre-line">${esc(m.text)}</span>`}</div></div>`).join('')}
   ${tq >= TASK.length ? `<button class="btn amber" id="done">Получить медаль</button>` : ''}</div>
-  ${tq < TASK.length ? `<div class="compose"><textarea id="ans" class="in" enterkeyhint="send" placeholder="Ответьте текстом или голосом…" maxlength="400">${chat.length === 1 && ranked()[0] ? esc(chosen()[0] + ', ' + chosen()[1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
+  ${tq < TASK.length ? `<div class="compose"><button class="hintb" id="hint" ${waiting ? 'disabled' : ''}>💡 Подсказка</button><i style="flex-basis:100%;height:0"></i><textarea id="ans" class="in" enterkeyhint="send" placeholder="Ответьте текстом или голосом…" maxlength="400">${tq === 0 && tround === 0 && !chat.some(m => m.who === 'me') && ranked()[0] ? esc(chosen()[0] + ', ' + chosen()[1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
 };
 AFTER.task = () => {
   const cs = document.getElementById('cs'); cs.scrollTop = cs.scrollHeight;
@@ -515,6 +529,9 @@ AFTER.task = () => {
   ta.oninput = grow; grow();
   if (keepFocus) { keepFocus = false; ta.focus(); }
   ta.onkeydown = e => { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send.click(); } };
+  const helpNow = () => tround === 0 ? TASK[tq].help : TASK[tq].clarHelp;
+  const reply = (fn) => { chat.push({ who: 't', typing: true }); render(); setTimeout(() => { chat = chat.filter(m => !m.typing); waiting = false; fn(); if (view === 'task') { keepFocus = keepFocus || document.activeElement?.id === 'ans'; render(); } }, 900); };
+  document.getElementById('hint').onclick = () => { if (waiting) return; waiting = true; reply(() => chat.push({ who: 't', kind: 'подсказка', pose: 'hint', text: helpNow() })); };
   send.onclick = () => {
     if (waiting) return;
     const v = document.getElementById('ans').value.trim(); if (!v) return;
@@ -524,14 +541,13 @@ AFTER.task = () => {
       S.flags.push({ at: new Date().toISOString(), name: S.name || 'Вы' }); persist();
       chat = []; waiting = false; go('gentle'); return;
     }
+    // просьба о подсказке: ответ не записываем, вопрос не меняем
+    if (HELP.test(v)) { reply(() => chat.push({ who: 't', kind: 'подсказка', pose: 'hint', text: helpNow() })); return; }
     S.answers[tq] = [...(Array.isArray(S.answers[tq]) ? S.answers[tq] : []), v]; persist();
-    chat.push({ who: 't', typing: true }); render();
-    setTimeout(() => {
-      chat = chat.filter(m => !m.typing); waiting = false;
-      if (tround === 0) { chat.push({ who: 't', kind: 'уточняет', pose: 'clarify', text: TASK[tq].clar }); tround = 1; }
-      else { tq++; tround = 0; chat.push({ who: 't', text: tq < TASK.length ? `Записал в тетрадь.\n\nВопрос ${tq + 1} из 3. ${TASK[tq].q}${TASK[tq].scores && ranked().length ? `\n\nВаши баллы:\n${ranked().map(([t, n]) => `${t}: ${n} из 20`).join('\n')}` : ''}${TASK[tq].ex ? '\n\n' + TASK[tq].ex : ''}` : 'Записал в тетрадь. Вы прошли все уровни урока!' }); }
-      if (view === 'task') { keepFocus = keepFocus || document.activeElement?.id === 'ans'; render(); }
-    }, 900);
+    reply(() => {
+      if (tround === 0) { chat.push({ who: 't', kind: 'уточняет', pose: 'clarify', text: TASK[tq].clar + (TASK[tq].clarEx ? '\n\n' + TASK[tq].clarEx : '') }); tround = 1; }
+      else { tq++; tround = 0; chat.push({ who: 't', text: tq < TASK.length ? `Записал в тетрадь.\n\n${qMsg(tq)}` : 'Записал всё в вашу тетрадь. Вы прошли все уровни урока!\n\nНажмите «Получить медаль»: там будет ваш результат целиком. Автор курса тоже увидит ваши ответы.' }); }
+    });
   };
 };
 
