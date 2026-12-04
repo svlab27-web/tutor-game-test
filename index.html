@@ -169,6 +169,13 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font:600 11.5px var(--fb);color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .toast .btn{margin-top:8px;padding:9px 12px;font-size:14px}
 .q .how{font:500 12.5px var(--fb);color:var(--muted);margin-top:3px}
+.hud .snd{margin-left:auto;border:0;background:var(--ivory);border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer}
+.hud .snd+.medalmini{margin-left:0}
+.tbl tr.pr{cursor:pointer}.tbl tr.pr:active{background:#F3EEE3}.tbl td.go{color:var(--muted);font-weight:700;text-align:right;width:14px}
+.path{list-style:none;margin:6px 0 0;padding:0}.path li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font:600 13.5px var(--fb)}
+.path li b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:#fff;flex:0 0 auto}
+.path li.d b{background:var(--teal)}.path li.c b{background:var(--amber);color:var(--ink)}.path li .st{margin-left:auto;font-size:11px;letter-spacing:1px}
+.thm{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13.5px}.thm span:last-child{color:var(--muted);white-space:nowrap}
 h3.sec{font:700 15px var(--fh);margin:18px 0 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -211,6 +218,13 @@ const TASK = [
   { q: 'С чего начнёте на этой неделе?', clar: 'Хорошо. Какой самый маленький первый шаг, минут на 15?' }
 ];
 const DISTRESS = /(не хочу жить|жить не хочется|покончить с собой|суицид|убить себя|не вижу смысла жить|нет сил жить|хочу умереть)/i;
+// демо-тетради участников (вымышленные взрослые), для карточки в кабинете автора
+const DEMO_CARD = {
+  'Айгерим С.': { last: 'сегодня, 10:40', themes: [['Тревога перед выступлениями'], ['Спокойный сон']], note: () => C.luk ? 'Видео и «Лук» пройдены, «Лук» с первого раза. Сейчас записывает темы.' : 'Видео пройдено. Сейчас записывает темы.' },
+  'Марина К.': { last: 'вчера, 21:15', themes: [['Уверенность в переговорах', 18], ['Отношения с деньгами', 14], ['Границы с близкими', 12], ['Публичные выступления', 11]], result: { theme: 'Уверенность в переговорах', sum: 18, why: 'Об этом чаще всего спрашивают коллеги.', a2: 'Что тема про деньги оказалась ниже. Опыт перевесил.', a3: 'Запишу 5 вопросов клиентов. Сегодня вечером.' } },
+  'Дана Т.': { last: '2 дня назад', themes: [['Выгорание на работе', 15], ['Самооценка', 13], ['Конфликты в семье'], ['Переезд в другую страну']], note: 'Оценены 2 темы из 4, дальше пауза.', tip: 'Можно написать: «Как идёт оценка тем? Если сложно выбрать балл, ставьте первый, что пришёл в голову, потом можно пересмотреть».' },
+  'Ольга В.': { last: 'сегодня, 08:05', themes: [['Стресс у руководителей', 17], ['Сон и режим', 15], ['Тревога', 13]], note: 'Оценка готова, сейчас на «Пьедестале».' }
+};
 const DEMO = [['Айгерим С.', 3, ''], ['Марина К.', 7, ''], ['Дана Т.', 4, 'на «Оценке» 2 дня'], ['Ольга В.', 5, '']];
 
 // уровни урока: «Лук» автор может выключить
@@ -235,6 +249,27 @@ const flash = t => { let f = document.getElementById('flash'); if (!f) { f = doc
 const joinA = a => (Array.isArray(a) ? a : [a]).filter(Boolean).map(x => String(x).trim()).filter(Boolean).map(x => /[.!?…]$/.test(x) ? x : x + '.').join(' ');
 const nm = () => esc(S.name || '');
 
+// звук и лёгкая вибрация: короткие тоны без файлов; вибрация есть на Android, на iPhone браузер её не даёт
+const SND = (() => {
+  let ac = null;
+  const unlock = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => {}); } catch {} };
+  ['touchend', 'click'].forEach(e => addEventListener(e, unlock, { capture: true }));
+  const tone = (f, t, d, type = 'sine', g = .12) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .015); v.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + d + .03); };
+  const SEQ = {
+    hit: [[660, 0, .1], [990, .08, .16]],
+    miss: [[262, 0, .16, 'triangle', .07], [220, .12, .2, 'triangle', .06]],
+    step: [[523, 0, .08, 'sine', .08], [784, .07, .1, 'sine', .08]],
+    win: [[523, 0, .12], [659, .1, .12], [784, .2, .12], [1047, .3, .3]],
+    medal: [[523, 0, .16], [659, .13, .16], [784, .26, .16], [1047, .4, .22], [1319, .56, .5]]
+  };
+  const VIB = { hit: 30, miss: [15, 40, 15], step: 12, win: [30, 50, 30], medal: [40, 60, 40, 60, 90] };
+  return kind => {
+    if (C.mute) return;
+    try { if (ac && ac.state === 'running') { const n = ac.currentTime + .02; (SEQ[kind] || []).forEach(([f, t, d, ty, g]) => tone(f, n + t, d, ty, g)); } } catch {}
+    try { if (navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(VIB[kind] || 0); } catch {}
+  };
+})();
+
 // ── каркас ──
 const app = document.getElementById('app');
 let view = S.role ? (S.role === 'author' ? 'author' : (S.started ? 'map' : 'hello')) : 'roles';
@@ -243,7 +278,7 @@ function testbar() {
 }
 function hud(back) {
   const k = Math.min(1, curIdx() / LEVELS().length), off = Math.round(94 * (1 - k));
-  return `<div class="hud">${back ? `<button class="back" data-go="${back}">‹ Назад</button>` : ''}<span class="pill">⭐ ${starsNow()}/${maxStars()}</span><span class="pill">🔥 ${streak()} ${plural(streak(), 'день', 'дня', 'дней')}</span><span class="medalmini" title="Медаль урока"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#E3DCCB" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#E8A73A" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><span>🏅</span></span></div>`;
+  return `<div class="hud">${back ? `<button class="back" data-go="${back}">‹ Назад</button>` : ''}<span class="pill">⭐ ${starsNow()}/${maxStars()}</span><span class="pill">🔥 ${streak()} ${plural(streak(), 'день', 'дня', 'дней')}</span><button class="snd" id="snd" aria-label="${C.mute ? 'Включить звук' : 'Выключить звук'}">${C.mute ? '🔇' : '🔊'}</button><span class="medalmini" title="Медаль урока"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#E3DCCB" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#E8A73A" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><span>🏅</span></span></div>`;
 }
 const tutor = () => esc(C.tutor || 'Тьютор Тьюторович');
 function go(v) { view = v; render(); window.scrollTo(0, 0); app.querySelector('.scr')?.scrollTo(0, 0); }
@@ -260,6 +295,7 @@ function render() {
   if (same) { window.scrollTo(0, sy); const sc = app.querySelector('.scr'); if (sc) sc.scrollTop = ss; }
   app.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { S.role = b.dataset.role; persist(); go(S.role === 'author' ? 'author' : (S.started ? 'map' : 'hello')); });
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  const sn = document.getElementById('snd'); if (sn) sn.onclick = () => { C.mute = !C.mute; persist(); sn.textContent = C.mute ? '🔇' : '🔊'; sn.setAttribute('aria-label', C.mute ? 'Включить звук' : 'Выключить звук'); if (!C.mute) SND('step'); };
   (AFTER[view] || (() => {}))();
 }
 
@@ -321,7 +357,7 @@ AFTER.map = () => {
     const hero = document.getElementById('hero'), [px, py] = PL[ci - 1], [nx, ny] = PL[Math.min(ci, L.length - 1)];
     hero.style.transition = 'none'; hero.style.left = (px + 5) + 'px'; hero.style.top = (py - 86) + 'px'; void hero.offsetWidth; hero.style.transition = '';
     S.justDone = null; persist();
-    setTimeout(() => { hero.src = I('jump'); hero.classList.add('jump'); hero.style.left = (nx + 5) + 'px'; hero.style.top = (ny - 86) + 'px';
+    setTimeout(() => { SND('step'); hero.src = I('jump'); hero.classList.add('jump'); hero.style.left = (nx + 5) + 'px'; hero.style.top = (ny - 86) + 'px';
       setTimeout(() => { let k = 0; const t = setInterval(() => { hero.src = I(k++ % 2 ? 'walk' : 'walk-2'); }, 220); setTimeout(() => { clearInterval(t); hero.src = I('walk'); hero.classList.remove('jump'); }, 1100); }, 700); }, 350);
   }
 };
@@ -373,7 +409,7 @@ AFTER.luk = () => {
       document.getElementById('timg').src = I(ok ? 'happy' : 'hint');
       document.getElementById('tmsg').innerHTML = (ok ? (first ? `<b>В яблочко! +1 ⭐</b><br>${Q.why}` : `<b>Верно, со второй попытки.</b><br>${Q.why}`) : `<b>Мимо, это не страшно.</b><br>${Q.hint}`)
         + `<button class="btn amber" id="tnext">${ok ? (lukI < LUK.length - 1 ? 'Следующий выстрел' : 'Готово') : 'Попробовать ещё раз'}</button>`;
-      toast.classList.add('show');
+      toast.classList.add('show'); SND(ok ? 'hit' : 'miss');
       document.getElementById('tnext').onclick = () => {
         if (view !== 'luk') return;
         toast.classList.remove('show');
@@ -399,6 +435,8 @@ SCREENS.lukwin = () => {
   <div style="margin:12px 0 6px;font:600 12px var(--fb);color:var(--muted);text-align:left">До медали урока</div><div class="meter"><i style="width:${Math.round(100 * curIdx() / LEVELS().length)}%"></i></div>
   <div style="margin-top:14px"><button class="btn amber" data-go="map">К карте урока</button></div></div></div></div>`;
 };
+
+AFTER.lukwin = () => SND('win');
 
 // ── уровень: мои темы ──
 SCREENS.themes = () => hud('map') + `<div class="scr"><div class="pad">
@@ -506,9 +544,11 @@ AFTER.gentle = () => { document.getElementById('later').onclick = () => go('map'
 
 // ── финал ──
 const resultHTML = r => `<b>Моя тема:</b> ${esc(r.theme)}, ${r.sum} из 20 баллов.${r.why ? `<br><b>Почему она:</b> ${esc(r.why)}` : ''}${r.a2 ? `<br><b>Что удивило:</b> ${esc(r.a2)}` : ''}${r.a3 ? `<br><b>Первый шаг:</b> ${esc(r.a3)}` : ''}<br><b>Готовность:</b> твёрдое «да».`;
+let justMedal = false;
+AFTER.final = () => { if (justMedal) { justMedal = false; SND('medal'); } };
 SCREENS.final = () => {
   const top = chosen();
-  if (!S.medal) { S.medal = true; S.result = { theme: top[0], sum: top[1], why: joinA(Array.isArray(S.answers[0]) ? S.answers[0].slice(1) : []), a2: joinA(S.answers[1]), a3: joinA(S.answers[2]) }; persist(); }
+  if (!S.medal) { justMedal = true; S.medal = true; S.result = { theme: top[0], sum: top[1], why: joinA(Array.isArray(S.answers[0]) ? S.answers[0].slice(1) : []), a2: joinA(S.answers[1]), a3: joinA(S.answers[2]) }; persist(); }
   const r = S.result;
   return hud() + `<div class="scr"><div class="win">${confetti()}<div class="medal"><div class="rays"></div><div class="ribbon"></div><div class="coin">🧭</div></div>
   <div class="pad" style="text-align:center;padding-top:0;position:relative">${S.name ? `<div style="font:700 14px var(--fb);color:var(--teal2)">Поздравляю, ${nm()}!</div>` : ''}<div class="h" style="font-size:20px">Медаль «${esc(C.medal || 'Тема найдена')}»</div><div class="muted" style="margin:4px 0 10px">${starsNow()} ⭐ из ${maxStars()} · ${LEVELS().length} уровней</div>
@@ -531,16 +571,43 @@ SCREENS.awards = () => {
 };
 AFTER.awards = () => { const tip = document.getElementById('tip'); app.querySelectorAll('[data-tip]').forEach(b => b.onclick = () => { tip.style.display = ''; tip.textContent = b.dataset.tip; }); };
 
+// ── автор: карточка участника ──
+let pSel = 0;
+const authorRows = () => { const L = LEVELS(), ci = curIdx(); return [...DEMO.map(([n, l, t]) => [n, !C.luk && l > 2 ? l - 1 : l, t, 0]), ...(S.started ? [[`Вы${S.name ? ' (' + S.name + ')' : ''}`, S.medal ? L.length + 1 : Math.min(ci + 1, L.length), '', 1]] : [])]; };
+SCREENS.pcard = () => {
+  const L = LEVELS(), ci = curIdx(), rows = authorRows(), row = rows[Math.min(pSel, rows.length - 1)];
+  if (!row) return SCREENS.author();
+  const [n, l, t, me] = row, D = me ? null : DEMO_CARD[n] || {};
+  const st = (lv, i) => me ? (S.done.includes(lv.id) ? 'd' : i === ci && !S.medal ? 'c' : '') : (i + 1 < l ? 'd' : i + 1 === l ? 'c' : '');
+  const path = L.map((lv, i) => { const c = st(lv, i), s = me ? S.stars[lv.id] || 0 : 3; return `<li class="${c}"><b>${c === 'd' ? '✓' : i + 1}</b>${lv.name}${c === 'c' ? ' <span class="tag" style="margin-left:6px">сейчас</span>' : ''}${c === 'd' ? `<span class="st">${'⭐'.repeat(s)}${'☆'.repeat(3 - s)}</span>` : ''}</li>`; }).join('');
+  const full = th => { const v = S.scores[sk(th)]; return Array.isArray(v) && v.every(x => x > 0); };
+  const themes = me ? (S.themes.length ? ranked().map(([th, sum]) => [th, full(th) ? sum : undefined, Array.isArray(S.scores[sk(th)]) && S.scores[sk(th)].some(x => x > 0)]) : []) : (D.themes || []);
+  const result = me ? S.result : D.result;
+  const live = me && !S.result && S.answers.some(a => Array.isArray(a) && a.length) ? S.answers.map((a, i) => Array.isArray(a) && a.length ? `<br><b>Вопрос ${i + 1}:</b> ${esc(joinA(a))}` : '').join('') : '';
+  return `<div class="hud"><button class="back" data-go="author">‹ Кабинет</button><span class="muted" style="margin-left:auto">Карточка участника</span></div><div class="scr"><div class="pad">
+  <div class="h" style="font-size:18px">${esc(n)}</div>
+  <div class="muted" style="margin:2px 0 8px">Последний вход: ${me ? 'сейчас' : esc(D.last || '')} · ${l > L.length ? 'медаль урока получена' : `уровень ${Math.min(l, L.length)} из ${L.length}`}</div>
+  ${me && S.flags.length ? `<div class="note" style="border-color:var(--rust);margin-top:0">Бережный режим: пометка, ${new Date(S.flags[S.flags.length - 1].at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. Свяжитесь с участником.</div>` : ''}
+  ${t ? `<div class="note" style="border-color:var(--rust);margin-top:0"><b>Остановка:</b> ${esc(t)}.${D && D.tip ? `<br>${esc(D.tip)}` : ''}</div>` : ''}
+  ${D && D.note ? `<div class="note" style="margin-top:6px">${esc(typeof D.note === 'function' ? D.note() : D.note)}</div>` : ''}
+  <h3 class="sec">Путь по уроку</h3><ul class="path">${path}</ul>
+  <h3 class="sec">Тетрадь</h3>
+  ${themes.length ? `<div class="note" style="margin-top:6px"><b>Темы</b>${themes.map(([th, sum, part]) => `<div class="thm"><span>${esc(th)}</span><span>${sum ? sum + ' из 20' : part ? 'оценка не закончена' : 'ещё не оценена'}</span></div>`).join('')}</div>` : '<div class="muted">Тем пока нет.</div>'}
+  ${result ? `<div class="note">${resultHTML(result)}</div>` : live ? `<div class="note"><b>Задание, ответы по ходу</b>${live}</div>` : ''}
+  <p class="muted" style="margin-top:12px">Кнопка «Написать участнику» появится в полной версии.</p>
+  </div></div>`;
+};
+
 // ── автор: кабинет ──
 SCREENS.author = () => {
-  const L = LEVELS(), ci = curIdx(), you = S.started ? [[`Вы${S.name ? ' (' + S.name + ')' : ''}`, S.medal ? L.length + 1 : Math.min(ci + 1, L.length), '', 1]] : [];
-  const rows = [...DEMO.map(d => [...d, 0]), ...you];
+  const L = LEVELS(), ci = curIdx(), rows = authorRows();
   const status = (l, t, me) => me && S.flags.length ? '<span class="tag">пометка</span>' : l > L.length ? '<span class="tag ok">🏅 медаль</span>' : t ? `<span class="tag">${esc(t)}</span>` : me ? `<span class="tag ok">уровень ${l}</span>` : '';
   const help = DEMO.filter(d => d[2]).length + (S.flags.length ? 1 : 0);
   return `<div class="hud"><span class="pill">Кабинет автора</span><span class="muted" style="margin-left:auto">Практика 1 · поток (демо)</span></div><div class="scr"><div class="pad">
   <div class="kpi"><div><b>${rows.length}</b>участников</div><div><b>${rows.filter(r => r[1] > L.length).length}</b>с медалью</div><div><b>${help}</b>нужна помощь</div></div>
   ${S.flags.length ? `<div class="note" style="border-color:var(--rust);margin:0 0 10px"><b>Бережный режим: пометка</b><br>${esc(S.flags[S.flags.length - 1].name)}: сообщение о тяжёлом состоянии, ${new Date(S.flags[S.flags.length - 1].at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. Свяжитесь с участником.</div>` : ''}
-  <table class="tbl">${rows.map(([n, l, t, me]) => `<tr${me ? ' style="background:#FFF6DF"' : ''}><td style="font-weight:600">${esc(n)}</td><td><div class="dots">${L.map((lv, i) => `<i class="${me ? (S.done.includes(lv.id) ? 'd' : i === ci && !S.medal ? 'c' : '') : i + 1 < l ? 'd' : i + 1 === l ? 'c' : ''}"></i>`).join('')}</div></td><td>${status(l, t, me)}</td></tr>`).join('')}</table>
+  <table class="tbl">${rows.map(([n, l, t, me], ri) => `<tr class="pr" data-p="${ri}"${me ? ' style="background:#FFF6DF"' : ''}><td style="font-weight:600">${esc(n)}</td><td><div class="dots">${L.map((lv, i) => `<i class="${me ? (S.done.includes(lv.id) ? 'd' : i === ci && !S.medal ? 'c' : '') : i + 1 < l ? 'd' : i + 1 === l ? 'c' : ''}"></i>`).join('')}</div></td><td>${status(l, t, me)}</td><td class="go">›</td></tr>`).join('')}</table>
+  <div class="muted" style="margin-top:8px">Нажмите на участника, чтобы открыть его путь и тетрадь.</div>
   <div class="legend"><span><i style="background:var(--teal)"></i>пройден</span><span><i style="background:var(--amber)"></i>сейчас на нём</span><span><i style="background:var(--line)"></i>впереди</span></div>
   <div class="note"><b>Где застревают:</b> уровень «Оценка», 1 участник 2 дня. Участники не видят результатов друг друга.</div>
   ${S.result ? `<div class="note"><b>Тетрадь: ${esc(S.name || 'вы')}</b><br>${resultHTML(S.result)}</div>` : ''}
@@ -558,6 +625,7 @@ SCREENS.author = () => {
   </div></div>`;
 };
 AFTER.author = () => {
+  app.querySelectorAll('tr[data-p]').forEach(tr => tr.onclick = () => { pSel = +tr.dataset.p; go('pcard'); });
   document.getElementById('tg-gentle').onclick = () => { C.gentle = !C.gentle; persist(); render(); flash('Сохранено ✓'); };
   document.getElementById('tg-luk').onclick = () => { C.luk = !C.luk; persist(); render(); flash('Сохранено ✓'); };
   const f = (id, k, d) => { const el = document.getElementById(id); let was = el.value; el.onfocus = () => { was = el.value; }; el.oninput = () => { C[k] = el.value.trim() || d; persist(); }; el.onblur = () => { if (!el.value.trim()) el.value = d; if (el.value !== was) flash('Сохранено ✓'); }; };
