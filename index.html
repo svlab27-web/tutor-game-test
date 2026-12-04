@@ -230,7 +230,11 @@ const TASK = [
     clar: 'Хорошо. В какой день и во сколько вы это сделаете?', clarEx: 'Например: «В среду вечером, после работы».',
     clarHelp: 'Назовите день недели и примерное время. Так шаг не потеряется среди дел.' }
 ];
-const HELP = /(не знаю|подскаж|помоги|помогите|не понял|не понимаю|имеешь в виду|имеете в виду|что значит|что это значит|как это|непонятно|\?\s*$)/i;
+// просьба о подсказке: короткое сообщение, начинается с «не знаю/не понимаю…» (до 6 слов) или содержит «подскажи/помоги/что вы имеете в виду»
+const HELP_END = '(?![а-яё])';
+const HELP_START = new RegExp('^[\\s?!.…]*(?:(?:а|ну|я|честно)\\s+)?(?:не\\s+знаю|не\\s+понял[аи]?|не\\s+понимаю|непонятно|в\\s+смысле|как\\s+это|что\\s+(?:писать|ответить|делать)|что\\s+(?:это\\s+)?значит|подсказк[уа])' + HELP_END, 'i');
+const HELP_ANY = new RegExp('(?:подскажи(?:те)?|помоги(?:те)?|имее(?:шь|те)\\s+в\\s*виду|дай(?:те)?\\s+подсказку)' + HELP_END, 'i');
+const isHelp = v => { const t = v.trim(), w = t.split(/\s+/).length; return t.length <= 80 && (/^[\s?]+$/.test(t) || (HELP_START.test(t) && w <= 6) || HELP_ANY.test(t)); };
 const DISTRESS = /(не хочу жить|жить не хочется|покончить с собой|суицид|убить себя|не вижу смысла жить|нет сил жить|хочу умереть)/i;
 // демо-тетради участников (вымышленные взрослые), для карточки в кабинете автора
 const DEMO_CARD = {
@@ -511,16 +515,16 @@ AFTER.podium = () => {
 
 // ── уровень: задание с Тьютором ──
 // В тесте отклики Тьютора заготовлены: на каждый вопрос одно уточнение, потом «записал». Живой ИИ: серверный режим (A10).
-let chat = [], tq = 0, tround = 0, waiting = false, keepFocus = false;
-const qText = i => TASK[i].q.replace('{T}', chosen()[0]);
+let chat = [], tq = 0, tround = 0, waiting = false, keepFocus = false, draft = null;
+const qText = i => TASK[i].q.replace('{T}', () => chosen()[0]);
 const qMsg = i => `Вопрос ${i + 1} из 3. ${qText(i)}${TASK[i].scores && ranked().length ? `\n\nВаши баллы:\n${ranked().map(([t, n]) => `${t}: ${n} из 20`).join('\n')}` : ''}${TASK[i].ex ? '\n\n' + TASK[i].ex : ''}`;
-const startTask = () => { chat = [{ who: 't', kind: 'задание', text: 'Последний шаг урока: 3 коротких вопроса.\n\nЗачем: превратить выбранную тему в ваш план на неделю.\n\nЧто будет с ответами: я запишу их в вашу тетрадь. Вы увидите их на экране медали, а автор курса прочитает и даст обратную связь.\n\nНе знаете, что ответить? Нажмите «💡 Подсказка» или напишите «подскажи».' }, { who: 't', kind: 'вопрос', text: qMsg(0) }]; tq = 0; tround = 0; waiting = false; S.answers = []; persist(); };
+const startTask = () => { chat = [{ who: 't', kind: 'задание', text: 'Последний шаг урока: 3 коротких вопроса.\n\nЗачем: превратить выбранную тему в ваш план на неделю.\n\nЧто будет с ответами: я запишу их в вашу тетрадь. Вы увидите их на экране медали, а автор курса прочитает и даст обратную связь.\n\nНе знаете, что ответить? Нажмите «💡 Подсказка» или напишите «подскажи».' }, { who: 't', kind: 'вопрос', text: qMsg(0) }]; tq = 0; tround = 0; waiting = false; draft = null; S.answers = []; persist(); };
 SCREENS.task = () => {
   if (!chat.length) startTask();
   return hud('map') + `<div class="scr" id="cs"><div class="chat">${chat.map(m => m.who === 'me' ? `<div class="msg me"><div class="bubble">${esc(m.text)}</div></div>`
     : `<div class="msg">${m.pose ? `<img class="pose" src="${I(m.pose)}" alt="">` : `<img class="av" src="${I('avatar-80')}" alt="">`}<div class="bubble"><div class="who">${tutor()}${m.kind ? ' · ' + m.kind : ''}</div>${m.typing ? '<span class="typing"><i></i><i></i><i></i></span>' : `<span style="white-space:pre-line">${esc(m.text)}</span>`}</div></div>`).join('')}
   ${tq >= TASK.length ? `<button class="btn amber" id="done">Получить медаль</button>` : ''}</div>
-  ${tq < TASK.length ? `<div class="compose"><button class="hintb" id="hint" ${waiting ? 'disabled' : ''}>💡 Подсказка</button><i style="flex-basis:100%;height:0"></i><textarea id="ans" class="in" enterkeyhint="send" placeholder="Ответьте текстом или голосом…" maxlength="400">${tq === 0 && tround === 0 && !chat.some(m => m.who === 'me') && ranked()[0] ? esc(chosen()[0] + ', ' + chosen()[1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
+  ${tq < TASK.length ? `<div class="compose"><button class="hintb" id="hint" ${waiting ? 'disabled' : ''}>💡 Подсказка</button><i style="flex-basis:100%;height:0"></i><textarea id="ans" class="in" enterkeyhint="send" placeholder="Ответьте текстом или голосом…" maxlength="400">${draft ? esc(draft) : tq === 0 && tround === 0 && !(S.answers[0] || []).length && ranked()[0] ? esc(chosen()[0] + ', ' + chosen()[1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
 };
 AFTER.task = () => {
   const cs = document.getElementById('cs'); cs.scrollTop = cs.scrollHeight;
@@ -532,7 +536,8 @@ AFTER.task = () => {
   if (keepFocus) { keepFocus = false; ta.focus(); }
   ta.onkeydown = e => { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send.click(); } };
   const helpNow = () => tround === 0 ? TASK[tq].help : TASK[tq].clarHelp;
-  const reply = (fn) => { chat.push({ who: 't', typing: true }); render(); setTimeout(() => { chat = chat.filter(m => !m.typing); waiting = false; fn(); if (view === 'task') { keepFocus = keepFocus || document.activeElement?.id === 'ans'; render(); } }, 900); };
+  const keepDraft = () => { const el = document.getElementById('ans'); if (el) draft = el.value; };
+  const reply = (fn) => { keepDraft(); chat.push({ who: 't', typing: true }); render(); setTimeout(() => { chat = chat.filter(m => !m.typing); waiting = false; fn(); if (view === 'task') { keepFocus = keepFocus || document.activeElement?.id === 'ans'; keepDraft(); render(); } }, 900); };
   document.getElementById('hint').onclick = () => { if (waiting) return; waiting = true; reply(() => chat.push({ who: 't', kind: 'подсказка', pose: 'hint', text: helpNow() })); };
   send.onclick = () => {
     if (waiting) return;
@@ -544,8 +549,10 @@ AFTER.task = () => {
       chat = []; waiting = false; go('gentle'); return;
     }
     // просьба о подсказке: ответ не записываем, вопрос не меняем
-    if (HELP.test(v)) { reply(() => chat.push({ who: 't', kind: 'подсказка', pose: 'hint', text: helpNow() })); return; }
+    const ansEl = document.getElementById('ans');
+    if (isHelp(v)) { ansEl.value = ''; reply(() => chat.push({ who: 't', kind: 'подсказка', pose: 'hint', text: helpNow() })); return; }
     S.answers[tq] = [...(Array.isArray(S.answers[tq]) ? S.answers[tq] : []), v]; persist();
+    ansEl.value = '';
     reply(() => {
       if (tround === 0) { chat.push({ who: 't', kind: 'уточняет', pose: 'clarify', text: TASK[tq].clar + (TASK[tq].clarEx ? '\n\n' + TASK[tq].clarEx : '') }); tround = 1; }
       else { tq++; tround = 0; chat.push({ who: 't', text: tq < TASK.length ? `Записал в тетрадь.\n\n${qMsg(tq)}` : 'Записал всё в вашу тетрадь. Вы прошли все уровни урока!\n\nНажмите «Получить медаль»: там будет ваш результат целиком. Автор курса тоже увидит ваши ответы.' }); }
