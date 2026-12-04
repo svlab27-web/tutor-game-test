@@ -214,7 +214,7 @@ const LUK = [
 const CRIT = ['Есть опыт и результаты', 'Нравится этим заниматься', 'Об этом спрашивают', 'Готовы за это платить'];
 const TASK = [
   { q: 'Какую тему вы выбрали и сколько у неё баллов?', clar: 'А почему именно она? Что в ней для вас главное?' },
-  { q: 'Что вас удивило в оценке?', clar: 'Интересно! Что перевесило: опыт или то, что об этом спрашивают?' },
+  { q: 'Какая тема оказалась выше или ниже, чем вы ожидали?', ex: 'Например: «Сон оказался выше тревоги, потому что о нём чаще спрашивают».', clar: 'Понятно. А что сильнее всего повлияло на баллы: ваш опыт, интерес или то, что об этом спрашивают?', scores: true },
   { q: 'С чего начнёте на этой неделе?', clar: 'Хорошо. Какой самый маленький первый шаг, минут на 15?' }
 ];
 const DISTRESS = /(не хочу жить|жить не хочется|покончить с собой|суицид|убить себя|не вижу смысла жить|нет сил жить|хочу умереть)/i;
@@ -502,7 +502,7 @@ const startTask = () => { chat = [{ who: 't', kind: 'задание', text: `В�
 SCREENS.task = () => {
   if (!chat.length) startTask();
   return hud('map') + `<div class="scr" id="cs"><div class="chat">${chat.map(m => m.who === 'me' ? `<div class="msg me"><div class="bubble">${esc(m.text)}</div></div>`
-    : `<div class="msg">${m.pose ? `<img class="pose" src="${I(m.pose)}" alt="">` : `<img class="av" src="${I('avatar-80')}" alt="">`}<div class="bubble"><div class="who">${tutor()}${m.kind ? ' · ' + m.kind : ''}</div>${m.typing ? '<span class="typing"><i></i><i></i><i></i></span>' : esc(m.text)}</div></div>`).join('')}
+    : `<div class="msg">${m.pose ? `<img class="pose" src="${I(m.pose)}" alt="">` : `<img class="av" src="${I('avatar-80')}" alt="">`}<div class="bubble"><div class="who">${tutor()}${m.kind ? ' · ' + m.kind : ''}</div>${m.typing ? '<span class="typing"><i></i><i></i><i></i></span>' : `<span style="white-space:pre-line">${esc(m.text)}</span>`}</div></div>`).join('')}
   ${tq >= TASK.length ? `<button class="btn amber" id="done">Получить медаль</button>` : ''}</div>
   ${tq < TASK.length ? `<div class="compose"><textarea id="ans" class="in" enterkeyhint="send" placeholder="Ответьте текстом или голосом…" maxlength="400">${chat.length === 1 && ranked()[0] ? esc(chosen()[0] + ', ' + chosen()[1] + ' из 20') : ''}</textarea><button class="send" id="send" aria-label="Отправить" ${waiting ? 'disabled' : ''}>➤</button></div>` : ''}</div>`;
 };
@@ -529,7 +529,7 @@ AFTER.task = () => {
     setTimeout(() => {
       chat = chat.filter(m => !m.typing); waiting = false;
       if (tround === 0) { chat.push({ who: 't', kind: 'уточняет', pose: 'clarify', text: TASK[tq].clar }); tround = 1; }
-      else { tq++; tround = 0; chat.push({ who: 't', text: tq < TASK.length ? `Записал в тетрадь. Вопрос ${tq + 1} из 3. ${TASK[tq].q}` : 'Записал в тетрадь. Вы прошли все уровни урока!' }); }
+      else { tq++; tround = 0; chat.push({ who: 't', text: tq < TASK.length ? `Записал в тетрадь.\n\nВопрос ${tq + 1} из 3. ${TASK[tq].q}${TASK[tq].scores && ranked().length ? `\n\nВаши баллы:\n${ranked().map(([t, n]) => `${t}: ${n} из 20`).join('\n')}` : ''}${TASK[tq].ex ? '\n\n' + TASK[tq].ex : ''}` : 'Записал в тетрадь. Вы прошли все уровни урока!' }); }
       if (view === 'task') { keepFocus = keepFocus || document.activeElement?.id === 'ans'; render(); }
     }, 900);
   };
@@ -543,7 +543,7 @@ SCREENS.gentle = () => `<div class="scr calm"><img src="${I('calm')}" style="dis
 AFTER.gentle = () => { document.getElementById('later').onclick = () => go('map'); };
 
 // ── финал ──
-const resultHTML = r => `<b>Моя тема:</b> ${esc(r.theme)}, ${r.sum} из 20 баллов.${r.why ? `<br><b>Почему она:</b> ${esc(r.why)}` : ''}${r.a2 ? `<br><b>Что удивило:</b> ${esc(r.a2)}` : ''}${r.a3 ? `<br><b>Первый шаг:</b> ${esc(r.a3)}` : ''}<br><b>Готовность:</b> твёрдое «да».`;
+const resultHTML = r => `<b>Моя тема:</b> ${esc(r.theme)}, ${r.sum} из 20 баллов.${r.why ? `<br><b>Почему она:</b> ${esc(r.why)}` : ''}${r.a2 ? `<br><b>Что показала оценка:</b> ${esc(r.a2)}` : ''}${r.a3 ? `<br><b>Первый шаг:</b> ${esc(r.a3)}` : ''}<br><b>Готовность:</b> твёрдое «да».`;
 let justMedal = false;
 AFTER.final = () => { if (justMedal) { justMedal = false; SND('medal'); } };
 SCREENS.final = () => {
