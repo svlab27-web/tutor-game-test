@@ -178,6 +178,10 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--teal2)}
 .path li.d b{background:var(--teal)}.path li.c b{background:var(--amber);color:var(--ink)}.path li .st{margin-left:auto;font-size:11px;letter-spacing:1px}
 .thm{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13.5px}.thm span:last-child{color:var(--muted);white-space:nowrap}
 .mat{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:0;border-radius:14px;padding:10px 12px;margin-top:8px;text-align:left;cursor:pointer;font:600 14px var(--fb);color:var(--ink)}
+.mbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:13px;border-radius:12px;box-shadow:none}
+.mrow{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.mrow span{flex:1;min-width:0;overflow-wrap:anywhere}
+.lnk{background:none;border:0;color:var(--rust);font:600 13px var(--fb);cursor:pointer;padding:4px}
+.wait{margin-top:10px;background:#F7EDD3;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
 .mat .ic{font-size:20px;flex:0 0 auto}.mat small{display:block;font:400 12px/1.35 var(--fb);color:var(--muted);margin-top:2px}.mat .tag{margin-left:auto;flex:0 0 auto}
 h3.sec{font:700 15px var(--fh);margin:18px 0 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -197,6 +201,11 @@ const freshState = () => ({ name: '', role: '', done: [], stars: {}, luk: [], th
 let S = load(KS, freshState());
 let C = load(KC, { gentle: false, luk: true, tutor: 'Тьютор Тьюторович', medal: 'Тема найдена' });
 const persist = () => { save(KS, S); save(KC, C); };
+// материалы урока от автора: в настройках (имя, размер); сам файл живёт в этой вкладке (в продукте его хранит бот)
+if (!C.mats || typeof C.mats !== 'object' || Array.isArray(C.mats)) C.mats = { video: null, files: [] };
+if (!Array.isArray(C.mats.files)) C.mats.files = [];
+const BLOB = {};
+const fsz = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ';
 const ymd = d => d.toLocaleDateString('sv-SE');
 const today = ymd(new Date());
 // 9. битые данные в хранилище: неверные типы заменяем значениями по умолчанию
@@ -371,12 +380,14 @@ SCREENS.map = () => {
   ${plats}<div class="flag" style="left:${fl[0] + 72}px;top:${fl[1] - 56}px">🏁</div>
   <img class="hero" id="hero" src="${I('walk')}" style="left:${hx + 5}px;top:${hy - 86}px" alt="${tutor()} на уровне ${hi + 1}"></div>
   <div class="card"><div class="k">${all ? 'Все уровни пройдены' : `Уровень ${ci + 1} из ${L.length} · осталось ${L.length - ci}`}</div><div class="tt">${all ? 'Медаль ждёт вас' : L[ci].title}</div><button class="btn amber" id="start">${all ? 'Получить медаль' : 'Начать уровень'}</button></div>
+  ${C.mats.files.length ? `<div class="card"><div class="k">📎 Материалы урока</div>${C.mats.files.map(f => `<div class="mrow"><span>📄 ${esc(f.name)}</span><button class="btn sm ghost" data-fopen="${esc(f.id)}">Открыть</button></div>`).join('')}</div>` : ''}
 </div>`;
 };
 AFTER.map = () => {
   podNo = false; podQ = 0;
   const L = LEVELS(), ci = curIdx();
   document.getElementById('start').onclick = () => go(ci >= L.length ? 'final' : L[ci].id);
+  app.querySelectorAll('[data-fopen]').forEach(b => b.onclick = () => { const u = BLOB[b.dataset.fopen]; if (u) window.open(u, '_blank', 'noopener'); else flash('В тестовой версии файл открывается в той вкладке, где его загрузили'); });
   // только что пройденный уровень: Тьютор прыгает с прошлой платформы на текущую и шагает
   if (S.justDone && ci > 0) {
     const hero = document.getElementById('hero'), [px, py] = PL[ci - 1], [nx, ny] = PL[Math.min(ci, L.length - 1)];
@@ -389,12 +400,24 @@ AFTER.map = () => {
 
 // ── уровень: видео ──
 SCREENS.video = () => hud('map') + `<div class="scr"><div style="padding:12px 12px 0;font:600 12px var(--fb);color:var(--muted)">Видео урока · Практика 1</div>
-  <div class="vid" id="vid"><div><div class="play">▶</div><div style="margin-top:8px;opacity:.85">Здесь будет видео автора, целиком</div></div><div class="tc"><i id="tc"></i></div></div>
+  ${vidHTML()}
   <div class="pad" style="padding-top:0"><div class="msg"><img class="av" src="${I('avatar-80')}" alt=""><div class="bubble"><div class="who">${tutor()}</div><b>Зачем:</b> найти тему, в которой вы уже сильны.<br><b>Что делать:</b> посмотрите до конца. Ответы потом запишете прямо здесь, они сохранятся в вашей тетради урока.<br><b>Дальше:</b> ${C.luk ? '3 выстрела из лука по главному из видео.' : 'запишете свои темы.'}</div></div>
   <div style="margin-top:14px"><button class="btn" id="next" disabled>Посмотрено ✓</button></div>
-  <p class="muted" style="text-align:center">В тесте видео заменено заглушкой: нажмите ▶, через 3 секунды кнопка откроется.</p></div></div>`;
+  <p class="muted" style="text-align:center">${vidNote()}</p></div></div>`;
+const upV = () => { const v = C.mats.video; return v && v.kind === 'file' && BLOB[v.id] ? v : null; };
+function vidHTML() {
+  const v = C.mats.video;
+  if (upV()) return `<video id="vplay" src="${BLOB[v.id]}" controls playsinline controlslist="nodownload" style="display:block;width:calc(100% - 24px);margin:12px;border-radius:16px;background:#000"></video>`;
+  if (v && v.kind === 'link') return `<div class="vid" id="vlink"><div><div class="play">▶</div><div style="margin-top:8px;opacity:.85">Видео по ссылке: ${esc(v.name)}</div></div></div>`;
+  return `<div class="vid" id="vid"><div><div class="play">▶</div><div style="margin-top:8px;opacity:.85">Здесь будет видео автора</div></div><div class="tc"><i id="tc"></i></div></div>`;
+}
+const vidNote = () => { const v = C.mats.video; return upV() ? 'Это видео, которое загрузил автор. Кнопка откроется, когда досмотрите.' : v && v.kind === 'link' ? 'Видео откроется по ссылке автора. Вернитесь сюда и нажмите «Посмотрено».' : v ? 'Автор загрузил видео в другой вкладке: в тестовой версии файл виден только там. Пока заглушка: нажмите ▶, через 3 секунды кнопка откроется.' : 'Видео автор загружает в кабинете. Пока заглушка: нажмите ▶, через 3 секунды кнопка откроется.'; };
 AFTER.video = () => {
-  document.getElementById('vid').onclick = () => { document.getElementById('tc').style.width = '100%'; setTimeout(() => { const n = document.getElementById('next'); if (n) n.disabled = false; }, 3000); };
+  const open = () => { const n = document.getElementById('next'); if (n) n.disabled = false; };
+  const vp = document.getElementById('vplay'), vl = document.getElementById('vlink'), vd = document.getElementById('vid');
+  if (vp) { vp.onended = open; vp.ontimeupdate = () => { if (vp.duration && vp.currentTime >= vp.duration * .9) open(); }; }
+  if (vl) vl.onclick = () => { window.open(C.mats.video.url, '_blank', 'noopener'); setTimeout(open, 1000); };
+  if (vd) vd.onclick = () => { document.getElementById('tc').style.width = '100%'; setTimeout(open, 3000); };
   document.getElementById('next').onclick = () => { finishLevel('video', 3); go('map'); };
 };
 
@@ -610,7 +633,7 @@ SCREENS.awards = () => {
 };
 AFTER.awards = () => { const tip = document.getElementById('tip'); app.querySelectorAll('[data-tip]').forEach(b => b.onclick = () => { tip.style.display = ''; tip.textContent = b.dataset.tip; }); };
 
-// ── автор: материалы урока (в тесте только список; загрузка в полной версии, редактор E2) ──
+// ── автор: материалы урока (видео и файлы загружает автор: в продукте через бота, в тесте выбором файла)
 const MATS = [
   ['🎬', 'Видео урока', 'Одним файлом или ссылкой, целиком.', 0, 'Видео автора целиком. Форматы: mp4 или ссылка на YouTube/Vimeo/Kinescope. Участник смотрит его на первом уровне.'],
   ['📒', 'Рабочая тетрадь', 'PDF или текст: задания и вопросы урока.', 0, 'Тетрадь урока в PDF, Word или текстом. Из неё берутся вопросы «Лука», критерии оценки и вопросы задания.'],
@@ -619,10 +642,35 @@ const MATS = [
   ['💬', 'Вопросы задания', 'Что Тьютор спрашивает в конце урока.', 1, 'Вопросы, ответы на которые попадают в тетрадь участника. К каждому: пример ответа и подсказка.'],
   ['🗣', 'Слова Тьютора', '«Зачем», «что делать» и подсказки.', 1, 'Короткие пояснения на каждом уровне. Пишем вашими словами, чтобы Тьютор звучал как вы.']
 ];
-const matsHTML = () => `<h3 class="sec">Материалы урока</h3>
-  <div class="muted">Что нужно для урока. В полной версии вы загружаете это здесь сами. Сейчас материалы для первых уроков загружаем мы.</div>
-  ${MATS.map(([ic, t, sub, demo], i) => `<button class="mat" data-mat="${i}"><span class="ic">${ic}</span><span>${t}<small>${sub}</small></span><span class="tag ${demo ? 'ok' : ''}">${demo ? 'демо' : 'нужно'}</span></button>`).join('')}
-  <div class="note" id="mtip" style="display:none"></div>`;
+const waitHTML = k => `<div class="wait"><b>Бот ждёт ${k === 'video' ? 'видео' : 'файл'} 10 минут.</b><br>Откройте чат с ботом и отправьте ${k === 'video' ? 'видео (можно файлом .mp4)' : 'файл'}. Подпись к файлу станет его названием.<br><span class="muted">В тестовой версии бота нет: выберите файл на этом устройстве.</span><div class="mbtns"><label class="btn sm amber">Выбрать файл<input type="file" id="mfile" ${k === 'video' ? 'accept="video/*"' : ''} hidden></label><button class="btn sm ghost" id="mcancel">Отмена</button></div></div>`;
+let upFor = null, linkOpen = false, delArm = null;
+const matsHTML = () => { const M = C.mats, v = M.video, del = k => `<button class="lnk" data-mdel="${esc(k)}">${delArm === k ? 'Точно удалить?' : 'Удалить'}</button>`;
+  return `<h3 class="sec">Материалы урока</h3>
+  <div class="muted">Видео и файлы загружаете здесь: вы сами или тот, кто помогает вам с курсом. Участник увидит их в уроке сразу.</div>
+  <div class="note"><b>🎬 Видео урока</b>
+  ${v ? `<div class="mrow"><span>${v.kind === 'link' ? '🔗' : '🎬'} ${esc(v.name)}${v.size ? ` <small class="muted">${fsz(v.size)}</small>` : ''}</span>${del('video')}</div>${v.size > 20 * 1048576 ? '<div class="muted">Больше 20 МБ: участнику бот пришлёт видео в чат, переслать его оттуда будет нельзя.</div>' : ''}` : '<div class="muted">Видео пока нет</div>'}
+  <div class="mbtns"><button class="btn sm" data-up="video">${v ? 'Заменить через бота' : 'Загрузить через бота'}</button><button class="btn sm ghost" id="mlink">Вставить ссылку</button></div>
+  ${linkOpen ? `<div style="display:flex;gap:8px;margin-top:8px"><input id="mlurl" class="in" placeholder="https://youtu.be/…" inputmode="url"><button class="send" id="mlsave" aria-label="Сохранить ссылку">✓</button></div><div class="muted" style="font-size:12px;margin-top:4px">YouTube, Kinescope, Vimeo, Google Диск, Аксель или файл .mp4</div>` : ''}
+  ${upFor === 'video' ? waitHTML('video') : ''}</div>
+  <div class="note"><b>📒 Файлы для участников</b><div class="muted">Рабочая тетрадь, чек-лист, PDF, аудио, картинки. До 10 файлов. Участник откроет их на карте урока.</div>
+  ${M.files.map(f => `<div class="mrow"><span>📄 ${esc(f.name)} <small class="muted">${fsz(f.size)}</small></span>${del(f.id)}</div>`).join('')}
+  ${M.files.length < 10 ? `<div class="mbtns"><button class="btn sm" data-up="file">Добавить файл через бота</button></div>` : ''}
+  ${upFor === 'file' ? waitHTML('file') : ''}</div>
+  <h3 class="sec" style="font-size:15px">Содержание урока</h3><div class="muted">Собирается из рабочей тетради урока.</div>
+  ${MATS.map((m, i) => [m, i]).slice(2).map(([[ic, t, sub, demo], i]) => `<button class="mat" data-mat="${i}"><span class="ic">${ic}</span><span>${t}<small>${sub}</small></span><span class="tag ${demo ? 'ok' : ''}">${demo ? 'демо' : 'нужно'}</span></button>`).join('')}
+  <div class="note" id="mtip" style="display:none"></div>`; };
+const matsAfter = () => {
+  const $ = id => document.getElementById(id);
+  app.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { upFor = b.dataset.up; linkOpen = false; delArm = null; render(); });
+  if ($('mcancel')) $('mcancel').onclick = () => { upFor = null; render(); };
+  if ($('mfile')) $('mfile').onchange = e => { const f = e.target.files[0]; if (!f) return; const id = 'f' + Date.now();
+    if (upFor === 'video') { if (!/^video\//.test(f.type)) { flash('Сюда нужно видео'); return; } BLOB[id] = URL.createObjectURL(f); C.mats.video = { id, kind: 'file', name: f.name, size: f.size }; }
+    else { if (C.mats.files.some(x => x.name === f.name && x.size === f.size)) { flash('Этот файл уже есть в уроке'); return; } BLOB[id] = URL.createObjectURL(f); C.mats.files.push({ id, name: f.name, size: f.size }); }
+    const k = upFor; upFor = null; persist(); render(); flash(k === 'video' ? '✅ Видео добавлено' : '✅ Файл добавлен'); };
+  $('mlink').onclick = () => { linkOpen = !linkOpen; upFor = null; render(); if (linkOpen) $('mlurl').focus(); };
+  if ($('mlsave')) $('mlsave').onclick = () => { let h = null; try { h = new URL($('mlurl').value.trim()); } catch {} if (!h || h.protocol !== 'https:') { flash('Нужна ссылка https://…'); return; } C.mats.video = { kind: 'link', name: h.hostname, url: h.href }; linkOpen = false; persist(); render(); flash('Ссылка сохранена ✓'); };
+  app.querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => { const k = b.dataset.mdel; if (delArm !== k) { delArm = k; render(); return; } delArm = null; if (k === 'video') C.mats.video = null; else C.mats.files = C.mats.files.filter(x => x.id !== k); persist(); render(); flash('Удалено'); });
+};
 
 // ── автор: карточка участника ──
 let pSel = 0;
@@ -680,7 +728,8 @@ SCREENS.author = () => {
   </div></div>`;
 };
 AFTER.author = () => {
-  app.querySelectorAll('[data-mat]').forEach(b => b.onclick = () => { const m = MATS[+b.dataset.mat], tip = document.getElementById('mtip'); tip.style.display = ''; tip.innerHTML = `<b>${m[1]}</b><br>${m[4]}<br><span class="muted">Загрузка появится здесь в полной версии.</span>`; b.after(tip); });
+  app.querySelectorAll('[data-mat]').forEach(b => b.onclick = () => { const m = MATS[+b.dataset.mat], tip = document.getElementById('mtip'); tip.style.display = ''; tip.innerHTML = `<b>${m[1]}</b><br>${m[4]}`; b.after(tip); });
+  matsAfter();
   app.querySelectorAll('tr[data-p]').forEach(tr => tr.onclick = () => { pSel = +tr.dataset.p; go('pcard'); });
   document.getElementById('tg-gentle').onclick = () => { C.gentle = !C.gentle; persist(); render(); flash('Сохранено ✓'); };
   document.getElementById('tg-luk').onclick = () => { C.luk = !C.luk; persist(); render(); flash('Сохранено ✓'); };
